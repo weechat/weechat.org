@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat.org\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 18:24+0100\n"
+"POT-Creation-Date: 2026-11-26 21:33+0100\n"
 "PO-Revision-Date: 2026-09-26 07:58+0200\n"
 "Last-Translator: AYANOKOUZI, Ryuunosuke <i38w7i3@yahoo.co.jp>\n"
 "Language-Team: Japanese <flashcode@flashtux.org>\n"
@@ -1098,6 +1098,12 @@ msgstr "infobar_printf API 関数の書式文字列攻撃。"
 
 #: doc/_i18n_security.py:120
 msgid ""
+"Sender of IRC message removed with an incomplete WeeChat color code in a "
+"message tag."
+msgstr ""
+
+#: doc/_i18n_security.py:121
+msgid ""
 "Some values coming from untrusted sources are evaluated, so a string like "
 "<code>${...}</code> in these values is replaced by the evaluated expression, "
 "for example secured data (<code>${sec.data.xxx}</code>), an environment "
@@ -1127,22 +1133,22 @@ msgid ""
 "</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:121
+#: doc/_i18n_security.py:122
 msgid "Stack buffer overflow when building a JOIN command with channel keys."
 msgstr ""
 
-#: doc/_i18n_security.py:122
+#: doc/_i18n_security.py:123
 msgid "Stack-based Buffer Overflow"
 msgstr ""
 
-#: doc/_i18n_security.py:123
+#: doc/_i18n_security.py:124
 #, fuzzy
 #| msgid "Uncontrolled format string in API function infobar_printf."
 msgid ""
 "Strings are built with uncontrolled format in API function infobar_printf."
 msgstr "infobar_printf API 関数の書式文字列攻撃。"
 
-#: doc/_i18n_security.py:124
+#: doc/_i18n_security.py:125
 #, fuzzy
 #| msgid ""
 #| "Uncontrolled format string when IRC commands are redirected by relay "
@@ -1157,7 +1163,7 @@ msgstr ""
 "はリダイレクトされたコマンドに \"%\" などの文字列が含まれる場合、WeeChat がク"
 "ラッシュします。"
 
-#: doc/_i18n_security.py:125
+#: doc/_i18n_security.py:126
 #, fuzzy
 #| msgid ""
 #| "Uncontrolled format string when sending IRC \"ison\" command for nicks "
@@ -1169,7 +1175,7 @@ msgstr ""
 "/notify コマンドで監視しているニックネームに対して IRC が \"ison\" コマンドを"
 "送信する際の書式文字列攻撃。"
 
-#: doc/_i18n_security.py:126
+#: doc/_i18n_security.py:127
 #, fuzzy
 #| msgid ""
 #| "Uncontrolled format string when sending unknown IRC command to server (if "
@@ -1182,7 +1188,26 @@ msgstr ""
 "未知の IRC コマンドをサーバに送信する際の書式文字列攻撃 "
 "(\"irc.network.send_unknown_commands\" オプションが ON の場合)。"
 
-#: doc/_i18n_security.py:127
+#: doc/_i18n_security.py:128
+msgid ""
+"The IRC plugin removes WeeChat color codes from messages received from the "
+"server, before parsing them.\n"
+"<br>\n"
+"When a WeeChat color code is incomplete, the chars that follow it are "
+"removed too, even if they are not part of the color code.\n"
+"<br>\n"
+"With the capability <code>message-tags</code> (enabled by default), any user "
+"can send a message with a client tag ending with such a code.\n"
+"<br>\n"
+"If the server relays this tag, the space and colon before the sender are "
+"removed: the message is displayed as if it was sent by the server, which can "
+"be used for phishing.\n"
+"<br>\n"
+"With the fix, only the valid part of a WeeChat color code is removed, and "
+"the next chars are kept."
+msgstr ""
+
+#: doc/_i18n_security.py:129
 msgid ""
 "The messages received on \"handshake\" endpoint, which does not require "
 "authentication, are not freed if the content is not a JSON object (for "
@@ -1192,7 +1217,7 @@ msgid ""
 "WeeChat process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:128
+#: doc/_i18n_security.py:130
 msgid ""
 "The option <code>xfer.file.auto_accept_nicks</code> is a list of nicks for "
 "which incoming files and chats are automatically accepted, with the format "
@@ -1212,7 +1237,7 @@ msgid ""
 "download directory, or start DCC chats, without confirmation."
 msgstr ""
 
-#: doc/_i18n_security.py:129
+#: doc/_i18n_security.py:131
 msgid ""
 "The output buffer used for charset conversion was allocated with 4 bytes per "
 "input byte, but some charsets like <code>TSCII</code> produce more (up to 12 "
@@ -1226,7 +1251,7 @@ msgid ""
 "Note: the default decode charset <code>iso-8859-1</code> is not affected."
 msgstr ""
 
-#: doc/_i18n_security.py:130
+#: doc/_i18n_security.py:132
 msgid ""
 "The path of hdata returned to the client with the \"weechat\" protocol is "
 "built in a buffer allocated with twice the length of the path received, but "
@@ -1236,7 +1261,7 @@ msgid ""
 "such variables."
 msgstr ""
 
-#: doc/_i18n_security.py:131
+#: doc/_i18n_security.py:133
 msgid ""
 "The relay plugin can require a Time-based One-Time Password (TOTP) as "
 "secondary authentication factor, when the option "
@@ -1275,7 +1300,7 @@ msgid ""
 "of digits, and contains only digits, before calling the info."
 msgstr ""
 
-#: doc/_i18n_security.py:132
+#: doc/_i18n_security.py:134
 msgid ""
 "The relay plugin checks the password received from a client in the command "
 "<code>init</code> of the <code>weechat</code> protocol, as plain text "
@@ -1308,7 +1333,7 @@ msgid ""
 "abuse."
 msgstr ""
 
-#: doc/_i18n_security.py:133
+#: doc/_i18n_security.py:135
 msgid ""
 "The relay plugin does not limit the length of IRC messages received from a "
 "client connected with the <code>irc</code> protocol: each message is fully "
@@ -1327,7 +1352,7 @@ msgid ""
 "do."
 msgstr ""
 
-#: doc/_i18n_security.py:134
+#: doc/_i18n_security.py:136
 msgid ""
 "The relay plugin fails to reject invalid websocket frames.\n"
 "<br>\n"
@@ -1335,7 +1360,20 @@ msgid ""
 "exhaustion and the WeeChat process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:135
+#: doc/_i18n_security.py:137
+msgid ""
+"There are multiple ways to mitigate this issue:\n"
+"<ul>\n"
+"  <li>Cancel the pending offers from unknown users in the xfer buffer "
+"(<code>/xfer</code>), with the input <code>c</code> on the selected line</"
+"li>\n"
+"  <li>If DCC is not used, unload the xfer plugin: <code>/plugin unload xfer</"
+"code>, and do not load it on startup, see: <code>/help "
+"weechat.plugin.autoload</code></li>\n"
+"</ul>"
+msgstr ""
+
+#: doc/_i18n_security.py:138
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1347,7 +1385,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:136
+#: doc/_i18n_security.py:139
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1362,7 +1400,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:137
+#: doc/_i18n_security.py:140
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1377,7 +1415,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:138
+#: doc/_i18n_security.py:141
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1391,7 +1429,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:139
+#: doc/_i18n_security.py:142
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1404,7 +1442,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:140
+#: doc/_i18n_security.py:143
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1420,7 +1458,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:141
+#: doc/_i18n_security.py:144
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1431,7 +1469,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:142
+#: doc/_i18n_security.py:145
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1447,7 +1485,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:143
+#: doc/_i18n_security.py:146
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1460,7 +1498,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:144 doc/_i18n_security.py:145
+#: doc/_i18n_security.py:147 doc/_i18n_security.py:148
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1473,7 +1511,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:146
+#: doc/_i18n_security.py:149
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1484,8 +1522,8 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:147 doc/_i18n_security.py:148
-#: doc/_i18n_security.py:149
+#: doc/_i18n_security.py:150 doc/_i18n_security.py:151
+#: doc/_i18n_security.py:152
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1497,7 +1535,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:150
+#: doc/_i18n_security.py:153
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1514,7 +1552,7 @@ msgid ""
 "</ul>"
 msgstr ""
 
-#: doc/_i18n_security.py:151
+#: doc/_i18n_security.py:154
 #, fuzzy
 #| msgid ""
 #| "Turn off option \"irc.network.send_unknown_commands\" or do not use "
@@ -1531,41 +1569,55 @@ msgstr ""
 "オプション \"irc.network.send_unknown_commands\" をオフにするか、不明なコマン"
 "ドをサーバに送る際には \"%\" などの書式文字を使わないでください。"
 
-#: doc/_i18n_security.py:152
+#: doc/_i18n_security.py:155
+msgid ""
+"To mitigate this issue, disable the capability <code>message-tags</code> "
+"(this also disables the features using it, like the typing status), then "
+"reconnect to the servers:\n"
+"<ul>\n"
+"  <li><code>/set irc.server_default.capabilities \"*,!message-tags\"</code></"
+"li>\n"
+"  <li>Same for the option <code>irc.server.xxx.capabilities</code> of each "
+"server where it is set, see: <code>/help irc.server_default.capabilities</"
+"code></li>\n"
+"</ul>"
+msgstr ""
+
+#: doc/_i18n_security.py:156
 msgid ""
 "Turn off handling of colors in incoming IRC messages: <code>/set "
 "irc.network.colors_receive off</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:153
+#: doc/_i18n_security.py:157
 msgid ""
 "Turn off option to include nick in filename: <code>/set "
 "xfer.file.use_nick_in_filename off</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:154
+#: doc/_i18n_security.py:158
 msgid "Uncontrolled Resource Consumption"
 msgstr ""
 
-#: doc/_i18n_security.py:155
+#: doc/_i18n_security.py:159
 msgid ""
 "Unload relay plugin with command: /plugin unload relay and see: <code>/help "
 "weechat.plugin.autoload</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:156
+#: doc/_i18n_security.py:160
 msgid ""
 "Unload relay plugin with command: <code>/plugin unload relay</code> and see: "
 "<code>/help weechat.plugin.autoload</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:157
+#: doc/_i18n_security.py:161
 msgid ""
 "Unload xfer plugin with command: <code>/plugin unload xfer</code> and see: "
 "<code>/help weechat.plugin.autoload</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:158
+#: doc/_i18n_security.py:162
 msgid ""
 "Untrusted command for function hook_process could lead to execution of "
 "commands, because of shell expansions (so the problem is only caused by some "
@@ -1575,27 +1627,27 @@ msgstr ""
 "の問題は一部のスクリプトが引き起こすものではなく、WeeChat それ自体が持つ問題"
 "です)。"
 
-#: doc/_i18n_security.py:159
+#: doc/_i18n_security.py:163
 msgid "Use After Free"
 msgstr ""
 
-#: doc/_i18n_security.py:160
+#: doc/_i18n_security.py:164
 msgid "Use of invalid pointer in build of log filename."
 msgstr ""
 
-#: doc/_i18n_security.py:161
+#: doc/_i18n_security.py:165
 msgid ""
 "Use-after-free and double free when a remote relay sends an event with an "
 "array as body."
 msgstr ""
 
-#: doc/_i18n_security.py:162
+#: doc/_i18n_security.py:166
 msgid ""
 "Use-after-free in the irc plugin when a batched message disconnects the "
 "server."
 msgstr ""
 
-#: doc/_i18n_security.py:163
+#: doc/_i18n_security.py:167
 msgid ""
 "WeeChat uses non-constant time password/hash comparison in the Relay plugin "
 "and in TOTP validation.\n"
@@ -1604,7 +1656,7 @@ msgid ""
 "bypass relay authentication."
 msgstr ""
 
-#: doc/_i18n_security.py:164
+#: doc/_i18n_security.py:168
 msgid ""
 "When a DCC file transfer is resumed (option <code>xfer.file.auto_resume</"
 "code>, enabled by default), WeeChat sends a DCC RESUME message with the size "
@@ -1629,14 +1681,44 @@ msgid ""
 "a position greater than or equal to the file size is accepted."
 msgstr ""
 
-#: doc/_i18n_security.py:165
+#: doc/_i18n_security.py:169
 msgid ""
 "When a batch message is received and one of the messages causes a "
 "disconnection from the server, the remaining messages are reading data that "
 "is already freed."
 msgstr ""
 
-#: doc/_i18n_security.py:166
+#: doc/_i18n_security.py:170
+msgid ""
+"When an IRC user offers a file with a passive DCC (reverse DCC), the xfer "
+"plugin opens a socket for this transfer.\n"
+"<br>\n"
+"The socket is opened and bound to a local port as soon as the offer is "
+"received, before the user accepts it.\n"
+"<br>\n"
+"Pending offers have no timeout and no limit: the socket stays open until the "
+"transfer is accepted or removed.\n"
+"<br>\n"
+"Any IRC user can send many such offers, each one keeping a file descriptor "
+"open in WeeChat.\n"
+"<br>\n"
+"When the limit of open files is reached, WeeChat cannot open new files or "
+"sockets.\n"
+"<br>\n"
+"For example, new log files cannot be opened, and new connections to IRC "
+"servers or from relay clients fail.\n"
+"<br>\n"
+"Pending offers also reserve ports of the option "
+"<code>xfer.network.port_range</code>, so other DCC transfers can fail.\n"
+"<br>\n"
+"With the fix, the socket is opened only when the transfer is accepted, "
+"manually or automatically.\n"
+"<br>\n"
+"In addition, a resumed transfer fails if DCC ACCEPT is not received before "
+"the timeout (option <code>xfer.network.timeout</code>)."
+msgstr ""
+
+#: doc/_i18n_security.py:171
 msgid ""
 "When connecting to a remote relay (command <code>/remote</code>), WeeChat "
 "sends a handshake request and the remote replies with the password hash "
@@ -1654,7 +1736,7 @@ msgid ""
 "remote."
 msgstr ""
 
-#: doc/_i18n_security.py:167
+#: doc/_i18n_security.py:172
 msgid ""
 "When decompressing a websocket frame received from a Relay client with "
 "\"api\" protocol and permessage-deflate enabled, WeeChat allocates memory "
@@ -1664,14 +1746,14 @@ msgid ""
 "the WeeChat process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:168
+#: doc/_i18n_security.py:173
 msgid ""
 "When dumping Relay data with <code>/debug dump</code> or <code>/debug dump "
 "relay</code>, any HTTP request with path_items defined causes an out-of-"
 "bounds read."
 msgstr ""
 
-#: doc/_i18n_security.py:169
+#: doc/_i18n_security.py:174
 msgid ""
 "When queuing data of sending to clients, the Relay plugin builds a partial "
 "buffer.\n"
@@ -1682,7 +1764,7 @@ msgid ""
 "to memory exhaustion and the WeeChat process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:170
+#: doc/_i18n_security.py:175
 msgid ""
 "When receiving a DCC file, the filename built contains the remote nick (the "
 "option <code>xfer.file.use_nick_in_filename</code> is on by default).\n"
@@ -1694,7 +1776,7 @@ msgid ""
 "name, a suffix like \".1\" is appended to the filename."
 msgstr ""
 
-#: doc/_i18n_security.py:171
+#: doc/_i18n_security.py:176
 msgid ""
 "When receiving a DCC file, the filename may contain directory separator that "
 "is not the platform-native one (for example \"/\" received on Windows or \"\\"
@@ -1706,7 +1788,7 @@ msgid ""
 "name, a suffix like \".1\" is appended to the filename."
 msgstr ""
 
-#: doc/_i18n_security.py:172
+#: doc/_i18n_security.py:177
 msgid ""
 "When receiving a text message from a client, the Relay plugin builds a "
 "partial buffer until the end of text is found.\n"
@@ -1717,7 +1799,7 @@ msgid ""
 "to memory exhaustion and the WeeChat process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:173
+#: doc/_i18n_security.py:178
 msgid ""
 "When receiving an HTTP request from a client, the Relay plugin keeps all the "
 "header lines received until the end of headers is found.\n"
@@ -1730,7 +1812,7 @@ msgid ""
 "the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:174
+#: doc/_i18n_security.py:179
 msgid ""
 "When receiving data on the socket, the IRC plugin builds a partial message "
 "until \"\\r\\n\" is found.\n"
@@ -1742,7 +1824,7 @@ msgid ""
 "killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:175
+#: doc/_i18n_security.py:180
 msgid ""
 "When receiving part of Xfer chat message, the Xfer plugin builds a partial "
 "buffer until the end of message is found.\n"
@@ -1754,7 +1836,7 @@ msgid ""
 "killer."
 msgstr ""
 
-#: doc/_i18n_security.py:176
+#: doc/_i18n_security.py:181
 msgid ""
 "When receiving part of websocket frame, HTTP message or HTTP body, the Relay "
 "plugin builds a partial buffer until the end of data is found.\n"
@@ -1766,13 +1848,13 @@ msgid ""
 "process can be killed by the OOM killer."
 msgstr ""
 
-#: doc/_i18n_security.py:177
+#: doc/_i18n_security.py:182
 msgid ""
 "When resuming a DCC file transfer, a peer can start it without user manual "
 "acceptance."
 msgstr ""
 
-#: doc/_i18n_security.py:178
+#: doc/_i18n_security.py:183
 msgid ""
 "When the IRC server sends an empty PREFIX in message 005 and the connection "
 "is lost before message 001, the nicks are kept with 1-byte prefixes while "
@@ -1784,14 +1866,14 @@ msgid ""
 "005, so the problem should be limited to malicious IRC servers."
 msgstr ""
 
-#: doc/_i18n_security.py:179
+#: doc/_i18n_security.py:184
 msgid ""
 "When writing a log file, a specific char used internally as separator may be "
 "used to forge a new path that can be outside the path configured by the "
 "option <code>logger.file.path</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:180
+#: doc/_i18n_security.py:185
 msgid ""
 "With SASL mechanisms <code>scram-sha-1</code>, <code>scram-sha-256</code> "
 "and <code>scram-sha-512</code>, the IRC plugin does not properly check the "
@@ -1814,7 +1896,7 @@ msgid ""
 "the protection expected by users choosing these mechanisms."
 msgstr ""
 
-#: doc/_i18n_security.py:181
+#: doc/_i18n_security.py:186
 #, fuzzy, python-brace-format
 #| msgid ""
 #| "Create a trigger (with WeeChat >= 1.1): /trigger add irc_dcc_quotes "
@@ -1834,7 +1916,7 @@ msgstr ""
 "DCC SEND ${\\x22} \" \"/.*//\""
 
 # noqa:punc-space-id;punc-space-str
-#: doc/_i18n_security.py:182
+#: doc/_i18n_security.py:187
 #, fuzzy
 #| msgid ""
 #| "Create a trigger (with WeeChat >= 1.1): /trigger add irc_dcc_quotes "
@@ -1854,24 +1936,24 @@ msgstr ""
 "irc_dcc_quotes modifier \"irc_in_privmsg\" \"${arguments} =~ ^[^ ]+ :${\\x01}"
 "DCC SEND ${\\x22} \" \"/.*//\""
 
-#: doc/_i18n_security.py:183
+#: doc/_i18n_security.py:188
 msgid "Write of DCC file received outside of configured download path."
 msgstr ""
 
-#: doc/_i18n_security.py:184
+#: doc/_i18n_security.py:189
 msgid "Write of logger file outside of configured path."
 msgstr ""
 
-#: doc/_i18n_security.py:185
+#: doc/_i18n_security.py:190
 msgid "Xfer"
 msgstr ""
 
-#: doc/_i18n_security.py:186
+#: doc/_i18n_security.py:191
 msgid ""
 "You can remove all relays of type \"irc\", see <code>/help relay</code>."
 msgstr ""
 
-#: doc/_i18n_security.py:187
+#: doc/_i18n_security.py:192
 #, fuzzy
 #| msgid "Unload the logger plugin: /plugin unload logger"
 msgid ""
@@ -6068,6 +6150,30 @@ msgstr ""
 #: news/_i18n_info.py:182
 #, fuzzy
 #| msgid ""
+#| "Version 1.1.1 is available!\n"
+#| "\n"
+#| "This is a bug fix and maintenance release.\n"
+#| "\n"
+#| "For complete list of bugs fixed, please look at <a href=\"/files/"
+#| "changelog/ChangeLog-1.1.1.html\">ChangeLog</a>."
+msgid ""
+"Version 4.10.5 is available!\n"
+"\n"
+"This is a bug fix and maintenance release.\n"
+"\n"
+"Bugs fixed: <a href=\"https://github.com/weechat/weechat/releases/tag/"
+"v4.10.5\">ChangeLog</a>."
+msgstr ""
+"バージョン 1.1.1 をリリースしました!\n"
+"\n"
+"これはバグフィックスとメンテナンスリリースです。\n"
+"\n"
+"修正されたバグの完全なリストは <a href=\"/files/changelog/"
+"ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
+
+#: news/_i18n_info.py:183
+#, fuzzy
+#| msgid ""
 #| "Version 1.0.1 is available!\n"
 #| "\n"
 #| "This is a bug fix and maintenance release.\n"
@@ -6087,7 +6193,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:183
+#: news/_i18n_info.py:184
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6111,7 +6217,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:184
+#: news/_i18n_info.py:185
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6135,7 +6241,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:185
+#: news/_i18n_info.py:186
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6159,7 +6265,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:186
+#: news/_i18n_info.py:187
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6181,7 +6287,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:187
+#: news/_i18n_info.py:188
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6205,7 +6311,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:188
+#: news/_i18n_info.py:189
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6229,7 +6335,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:189
+#: news/_i18n_info.py:190
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6253,7 +6359,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:190
+#: news/_i18n_info.py:191
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6277,7 +6383,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:191
+#: news/_i18n_info.py:192
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6301,7 +6407,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:192
+#: news/_i18n_info.py:193
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6325,7 +6431,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:193
+#: news/_i18n_info.py:194
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6347,7 +6453,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:194
+#: news/_i18n_info.py:195
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6371,7 +6477,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:195
+#: news/_i18n_info.py:196
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6395,7 +6501,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:196
+#: news/_i18n_info.py:197
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6419,7 +6525,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:197
+#: news/_i18n_info.py:198
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6443,7 +6549,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:198
+#: news/_i18n_info.py:199
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6465,7 +6571,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:199
+#: news/_i18n_info.py:200
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6489,7 +6595,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:200
+#: news/_i18n_info.py:201
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6513,7 +6619,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:201
+#: news/_i18n_info.py:202
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6535,7 +6641,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:202
+#: news/_i18n_info.py:203
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6559,7 +6665,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:203
+#: news/_i18n_info.py:204
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6583,7 +6689,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:204
+#: news/_i18n_info.py:205
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6607,7 +6713,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:205
+#: news/_i18n_info.py:206
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6629,7 +6735,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:206
+#: news/_i18n_info.py:207
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6653,7 +6759,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:207
+#: news/_i18n_info.py:208
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6677,7 +6783,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:208
+#: news/_i18n_info.py:209
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6699,7 +6805,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:209
+#: news/_i18n_info.py:210
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6723,7 +6829,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:210
+#: news/_i18n_info.py:211
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6747,7 +6853,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:211
+#: news/_i18n_info.py:212
 #, fuzzy
 #| msgid ""
 #| "Version 1.0.1 is available!\n"
@@ -6769,7 +6875,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.0.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:212
+#: news/_i18n_info.py:213
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6793,7 +6899,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:213
+#: news/_i18n_info.py:214
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6817,7 +6923,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:214
+#: news/_i18n_info.py:215
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6841,7 +6947,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:215
+#: news/_i18n_info.py:216
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6866,7 +6972,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:216
+#: news/_i18n_info.py:217
 #, fuzzy
 #| msgid ""
 #| "Version 1.1.1 is available!\n"
@@ -6890,7 +6996,7 @@ msgstr ""
 "修正されたバグの完全なリストは <a href=\"/files/changelog/"
 "ChangeLog-1.1.1.html\">ChangeLog</a> を参照してください。"
 
-#: news/_i18n_info.py:217
+#: news/_i18n_info.py:218
 msgid ""
 "Version v0.1.2 is available!\n"
 "\n"
@@ -6924,11 +7030,11 @@ msgstr ""
 "2005-05-24 追記: 起動時と Perl/Python の検出時のクラッシュを修正、現在のバー"
 "ジョンは 0.1.2.1 です。"
 
-#: news/_i18n_info.py:218
+#: news/_i18n_info.py:219
 msgid "WeeChat - Wee Enhanced Environment for Chat"
 msgstr "WeeChat - 小さくて強力なチャット環境"
 
-#: news/_i18n_info.py:219
+#: news/_i18n_info.py:220
 #, fuzzy
 #| msgid ""
 #| "WeeChat repositories (weechat, scripts, qweechat) have been moved to "
@@ -6953,7 +7059,7 @@ msgstr ""
 "より詳しい情報は、<a href=\"/blog/post/2014/03/03/Git-repositories-moved-to-"
 "Github\">開発ブログ</a>を参照してください。"
 
-#: news/_i18n_info.py:220
+#: news/_i18n_info.py:221
 msgid ""
 "WeeChat has many new important features since some weeks:\n"
 "- multi-windows management (with horizontal and vertical window split)\n"
@@ -6976,11 +7082,11 @@ msgstr ""
 "まだ開発中です。\n"
 "問題やバッファ/ウィンドウ間の操作を改良するための提案を募集しています。"
 
-#: news/_i18n_info.py:221
+#: news/_i18n_info.py:222
 msgid "WeeChat in Cygwin"
 msgstr "WeeChat の Cygwin 版"
 
-#: news/_i18n_info.py:222
+#: news/_i18n_info.py:223
 msgid ""
 "WeeChat is now in Cygwin, and can be installed with setup.exe.\n"
 "Version 0.4.2 is available for 32 and 64-bit Cygwin.\n"
@@ -6995,7 +7101,7 @@ msgstr ""
 "注意: Guile プラグインは Cygwin ではまだ利用できない guile >= 2.0 が必要なの"
 "で、削除されています。"
 
-#: news/_i18n_info.py:223
+#: news/_i18n_info.py:224
 msgid ""
 "WeeChat project is started.\n"
 "\n"
@@ -7015,7 +7121,7 @@ msgstr ""
 "- 高速、軽量、スクリプトで拡張可能\n"
 "- ..."
 
-#: news/_i18n_info.py:224
+#: news/_i18n_info.py:225
 msgid ""
 "WeeChat project now accepts donations via Paypal account, with secured "
 "payment."
@@ -7023,7 +7129,7 @@ msgstr ""
 "WeeChat プロジェクトは secured payment を用いた Paypal アカウント経由の寄付を"
 "受け付けるようになりました。"
 
-#: news/_i18n_info.py:225
+#: news/_i18n_info.py:226
 msgid ""
 "WeeChat project now accepts recurring donations via Liberapay, which has "
 "very low fees (see <a href=\"https://liberapay.com/about/"
@@ -7035,7 +7141,7 @@ msgstr ""
 "about/faq#differences\">Liberapay とその他のクラウドファンディングサービスの"
 "比較</a>を参照してください)。"
 
-#: news/_i18n_info.py:226
+#: news/_i18n_info.py:227
 msgid ""
 "WeeChat repositories (weechat, scripts, qweechat) have been moved to GitHub, "
 "in WeeChat organization: <a href=\"https://github.com/weechat\">https://"
@@ -7051,15 +7157,15 @@ msgstr ""
 "より詳しい情報は、<a href=\"/blog/post/2014/03/03/Git-repositories-moved-to-"
 "Github\">開発ブログ</a>を参照してください。"
 
-#: news/_i18n_info.py:227
+#: news/_i18n_info.py:228
 msgid "WeeChat screenshot"
 msgstr "WeeChat のスクリーンショット"
 
-#: news/_i18n_info.py:228
+#: news/_i18n_info.py:229
 msgid "WeeChat scripts page"
 msgstr "WeeChat スクリプトページ"
 
-#: news/_i18n_info.py:229
+#: news/_i18n_info.py:230
 msgid ""
 "WeeChat scripts page (today Perl scripts only) has been added.\n"
 "On this page you can submit your script (need to be approved by WeeChat "
@@ -7076,7 +7182,7 @@ msgstr ""
 "注意: Perl スクリプトを使うには WeeChat 0.0.3 より高いバージョンが必要です。"
 "今のところ開発版を使う以外に方法はありません。"
 
-#: news/_i18n_info.py:230
+#: news/_i18n_info.py:231
 msgid ""
 "WeeChat story page is now available, as screenshots. You can see differences "
 "between all versions in one view!\n"
@@ -7086,15 +7192,15 @@ msgstr ""
 "ジョンが一覧表示できます!\n"
 "開発版も載っており、頻繁に更新されています。"
 
-#: news/_i18n_info.py:231
+#: news/_i18n_info.py:232
 msgid "WeeChat users map"
 msgstr "WeeChat ユーザマップ"
 
-#: news/_i18n_info.py:232
+#: news/_i18n_info.py:233
 msgid "WeeChat will merge with irssi"
 msgstr "WeeChat は irssi と統合される予定です"
 
-#: news/_i18n_info.py:233
+#: news/_i18n_info.py:234
 msgid ""
 "WeeChat, the fast, light and extensible IRC client, is released for the "
 "first time, version 0.0.1.\n"
@@ -7142,7 +7248,7 @@ msgstr ""
 "どんな提案やバグ報告も歓迎です。開発チームと連絡を取るには WeeChat のサポート"
 "ページを参照してください。"
 
-#: news/_i18n_info.py:234
+#: news/_i18n_info.py:235
 msgid "XZ packages"
 msgstr "XZ パッケージ"
 
