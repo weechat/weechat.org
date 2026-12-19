@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat.org\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 10:31+0100\n"
+"POT-Creation-Date: 2026-12-19 20:55+0100\n"
 "PO-Revision-Date: 2026-12-05 16:45+0100\n"
 "Last-Translator: Nils Görs <weechatter@arcor.de>\n"
 "Language-Team: German <weechatter@arcor.de>\n"
@@ -538,7 +538,8 @@ msgstr "Benutzeranleitung"
 msgid "Wiki (user contributions)"
 msgstr "Wiki (Benutzerbeiträge)"
 
-#: doc/_i18n_security.py:10
+#. Translators: WSA-2025-6
+#: doc/_i18n_security.py:11
 msgid ""
 "A buffer overflow happens in base 32 encoding in evaluated expressions, "
 "where padding is made in the resulting string."
@@ -547,7 +548,8 @@ msgstr ""
 "Bufferüberlauf, wenn im resultierenden String Auffüllungen vorgenommen "
 "werden."
 
-#: doc/_i18n_security.py:11
+#. Translators: WSA-2020-3
+#: doc/_i18n_security.py:13
 msgid ""
 "A buffer overflow happens when a new IRC message 005 is received with longer "
 "nick prefixes.\n"
@@ -562,18 +564,21 @@ msgstr ""
 "mit neuen Nick-Präfixen senden, daher sollte das Problem auf böswillige IRC-"
 "Server beschränkt sein."
 
-#: doc/_i18n_security.py:12
+#. Translators: WSA-2012-1
+#: doc/_i18n_security.py:15
 msgid "A buffer overflow happens when decoding some IRC colors in strings."
 msgstr ""
 "Beim Dekodieren einiger IRC-Farben in Strings tritt ein Bufferüberlauf auf."
 
-#: doc/_i18n_security.py:13
+#. Translators: WSA-2004-1
+#: doc/_i18n_security.py:17
 msgid "A buffer overflows happens in build of strings in different places."
 msgstr ""
 "Ein Bufferüberlauf tritt beim Aufbau von Strings an verschiedenen Stellen "
 "auf."
 
-#: doc/_i18n_security.py:14
+#. Translators: WSA-2025-8
+#: doc/_i18n_security.py:19
 msgid ""
 "A crash happens when decoding a malformed HTTP message in relay plugin, "
 "protocol \"api\".\n"
@@ -587,7 +592,8 @@ msgstr ""
 "Dies geschieht auch dann, wenn der Client nicht authentifiziert ist; denn "
 "die HTTP-Nachricht wird vor der Authentifizierung analysiert."
 
-#: doc/_i18n_security.py:15
+#. Translators: WSA-2021-1
+#: doc/_i18n_security.py:21
 msgid ""
 "A crash happens when decoding a malformed websocket frame in relay plugin.\n"
 "<br>\n"
@@ -601,7 +607,8 @@ msgstr ""
 "festgelegt ist, da der fehlerhafte Websocket-Frame vor der Authentifizierung "
 "des Clients empfangen werden kann."
 
-#: doc/_i18n_security.py:16
+#. Translators: WSA-2009-1
+#: doc/_i18n_security.py:23
 msgid ""
 "A crash happens when receiving some WeeChat internal color codes in IRC "
 "messages."
@@ -609,7 +616,8 @@ msgstr ""
 "Ein Absturz tritt auf, wenn einige WeeChat-interne Farbcodes in IRC-"
 "Nachrichten empfangen werden."
 
-#: doc/_i18n_security.py:17
+#. Translators: WSA-2026-14
+#: doc/_i18n_security.py:25
 msgid ""
 "A malicious (or compromised) relay remote can send a \"buffer_closed\" event "
 "with an array, causing a use-after-free (read and write) followed by a "
@@ -627,7 +635,8 @@ msgstr ""
 "WeeChat-Instanz, tritt das Problem nicht auf, da WeeChat selbst niemals ein "
 "Array im \"buffer_closed\"-Ereignis sendet."
 
-#: doc/_i18n_security.py:18
+#. Translators: WSA-2026-10
+#: doc/_i18n_security.py:27
 msgid ""
 "A malicious client could authenticate on the relay, with protocol \"api\" or "
 "\"weechat\", without giving the password configured in WeeChat."
@@ -636,7 +645,8 @@ msgstr ""
 "\"weechat\" authentifizieren, ohne das in WeeChat konfigurierte Passwort "
 "anzugeben."
 
-#: doc/_i18n_security.py:19
+#. Translators: WSA-2026-12
+#: doc/_i18n_security.py:29
 msgid ""
 "A stack buffer overflow happens when building a JOIN command with a lot of "
 "channel and keys."
@@ -644,19 +654,23 @@ msgstr ""
 "Ein Stack-Bufferüberlauf tritt auf, wenn ein JOIN-Befehl mit einer großen "
 "Anzahl an Kanälen und Schlüsseln erstellt wird."
 
-#: doc/_i18n_security.py:20
+#. Translators: WSA-2012-2, WSA-2006-1
+#: doc/_i18n_security.py:31
 msgid "API"
 msgstr "API"
 
-#: doc/_i18n_security.py:21
+#. Translators: WSA-2026-2
+#: doc/_i18n_security.py:33
 msgid "API, Relay"
 msgstr "API, Relay"
 
-#: doc/_i18n_security.py:22
+#. Translators: WSA-2017-2, WSA-2013-3, WSA-2013-2, WSA-2013-1, WSA-2006-1
+#: doc/_i18n_security.py:35
 msgid "Access of uninitialized pointer"
 msgstr "Zugriff auf nicht initialisierten Zeiger"
 
-#: doc/_i18n_security.py:23
+#. Translators: WSA-2022-1
+#: doc/_i18n_security.py:37
 msgid ""
 "After changing options <code>weechat.network.gnutls_ca_system</code> or "
 "<code>weechat.network.gnutls_ca_user</code>, you must restart WeeChat."
@@ -665,7 +679,8 @@ msgstr ""
 "<code>weechat.network.gnutls_ca_user</code> geändert haben, müssen Sie "
 "WeeChat neu starten."
 
-#: doc/_i18n_security.py:24
+#. Translators: WSA-2022-1
+#: doc/_i18n_security.py:39
 msgid ""
 "After changing the options <code>weechat.network.gnutls_ca_system</code> or "
 "<code>weechat.network.gnutls_ca_user</code>, the TLS verification function "
@@ -689,16 +704,19 @@ msgstr ""
 "Verbindungen zu einem Server, die durch eine Erweiterung oder ein Skript mit "
 "der Funktion hook_connect hergestellt werden."
 
-#: doc/_i18n_security.py:25
+#. Translators: WSA-2026-34, WSA-2026-32, WSA-2026-27
+#: doc/_i18n_security.py:41
 msgid "Allocation of Resources Without Limits or Throttling"
 msgstr "Zuweisung von Ressourcen ohne Begrenzung oder Drosselung"
 
-#: doc/_i18n_security.py:26
+#. Translators: WSA-2026-14
+#: doc/_i18n_security.py:43
 msgid "Always connect to a trusted WeeChat remote."
 msgstr ""
 "Verbinden Sie sich immer mit einer vertrauenswürdigen WeeChat-Remote-Instanz."
 
-#: doc/_i18n_security.py:27
+#. Translators: WSA-2026-7
+#: doc/_i18n_security.py:45
 msgid ""
 "An empty line received in Xfer chat (DCC chat) causes a read before the "
 "beginning of a buffer.\n"
@@ -710,7 +728,8 @@ msgstr ""
 "<br>\n"
 "Dies kann zu einem Absturz von WeeChat führen."
 
-#: doc/_i18n_security.py:28
+#. Translators: WSA-2024-1
+#: doc/_i18n_security.py:47
 msgid ""
 "An integer overflow can happen when looping over items in a list.\n"
 "<br>\n"
@@ -729,7 +748,8 @@ msgstr ""
 "Auf 16-Bit-Systemen passiert dies bei einer Liste, die mehr als 32.767 "
 "Elemente enthält."
 
-#: doc/_i18n_security.py:29
+#. Translators: WSA-2025-1
+#: doc/_i18n_security.py:49
 #, python-brace-format
 msgid ""
 "An integer overflow happens when using numbers with 9 or more decimals in "
@@ -740,33 +760,39 @@ msgstr ""
 "Zahlen mit 9 oder mehr Dezimalstellen verwendet werden, zum Beispiel: <code>/"
 "eval -n ${calc:0.123456789}</code>."
 
-#: doc/_i18n_security.py:30
+#. Translators: WSA-2025-2
+#: doc/_i18n_security.py:51
 msgid "An integer overflow may happen in base32 encode/decode functions."
 msgstr ""
 "Bei Base32-Kodierungs-/Dekodierungsfunktionen kann es zu einem Integer-"
 "Überlauf kommen."
 
-#: doc/_i18n_security.py:31
+#. Translators: WSA-2026-10
+#: doc/_i18n_security.py:53
 msgid "Authentication Bypass Using an Alternate Path or Channel"
 msgstr ""
 "Umgehung der Authentifizierung mittels eines alternativen Pfads oder Kanals"
 
-#: doc/_i18n_security.py:32
+#. Translators: WSA-2026-10
+#: doc/_i18n_security.py:55
 msgid ""
 "Authentication bypass in Relay plugin, protocols \"api\" and \"weechat\"."
 msgstr ""
 "Umgehung der Authentifizierung in der Relay-Erweiterung, Protokolle \"api\" "
 "und \"weechat\"."
 
-#: doc/_i18n_security.py:33
+#. Translators: WSA-2025-6
+#: doc/_i18n_security.py:57
 msgid "Buffer overflow in base 32 encoding in evaluated expressions."
 msgstr "Bufferüberlauf bei Base32-Kodierung in ausgewerteten Ausdrücken."
 
-#: doc/_i18n_security.py:34
+#. Translators: WSA-2026-8
+#: doc/_i18n_security.py:59
 msgid "Buffer overflow in dump of Relay data."
 msgstr "Bufferüberlauf beim Ausgeben von Relay-Daten."
 
-#: doc/_i18n_security.py:35
+#. Translators: WSA-2025-4
+#: doc/_i18n_security.py:61
 msgid ""
 "Buffer overflow in function util_parse_time when the received date/time has "
 "no date and a length of 117 or more chars.\n"
@@ -781,55 +807,66 @@ msgstr ""
 "Dies kann ein Problem in der IRC-Erweiterung darstellen, wo das in IRC-"
 "Nachrichten empfangene \"time\"-Tag mithilfe dieser Funktion analysiert wird."
 
-#: doc/_i18n_security.py:36
+#. Translators: WSA-2025-4
+#: doc/_i18n_security.py:63
 msgid "Buffer overflow in parsing of date/time."
 msgstr "Bufferüberlauf beim Parsen von Datum/Uhrzeit."
 
-#: doc/_i18n_security.py:37
+#. Translators: WSA-2025-7
+#: doc/_i18n_security.py:65
 msgid "Buffer overflow in range of chars in evaluated expressions."
 msgstr "Bufferüberlauf im Zeichenbereich der ausgewerteten Ausdrücke."
 
-#: doc/_i18n_security.py:38
+#. Translators: WSA-2025-5
+#: doc/_i18n_security.py:67
 msgid "Buffer overflow in syntax highlighting of evaluated expressions."
 msgstr ""
 "Bufferüberlauf bei der Syntaxhervorhebung von ausgewerteten Ausdrücken."
 
-#: doc/_i18n_security.py:39
+#. Translators: WSA-2020-1
+#: doc/_i18n_security.py:69
 msgid "Buffer overflow on malformed IRC message 324 (channel mode)."
 msgstr ""
 "Bufferüberlauf beim Empfang einer fehlerhaften IRC-Nachricht 324 "
 "(Kanalmodus)."
 
-#: doc/_i18n_security.py:40
+#. Translators: WSA-2020-3
+#: doc/_i18n_security.py:71
 msgid "Buffer overflow on new IRC message 005 with nick prefixes."
 msgstr ""
 "Bufferüberlauf beim Empfang einer neuen IRC-Nachricht 005 mit Nick-Präfix."
 
-#: doc/_i18n_security.py:41
+#. Translators: WSA-2026-5, WSA-2017-1
+#: doc/_i18n_security.py:73
 msgid "Buffer overflow when receiving a DCC file."
 msgstr "Bufferüberlauf beim Empfang einer DCC-Datei."
 
-#: doc/_i18n_security.py:42
+#. Translators: WSA-2026-7
+#: doc/_i18n_security.py:75
 msgid "Buffer overflow when receiving a line in a Xfer chat (DCC chat) buffer."
 msgstr ""
 "Bufferüberlauf beim Empfang einer Zeile in einem Xfer-Chat-Buffer (DCC-Chat)."
 
-#: doc/_i18n_security.py:43
+#. Translators: WSA-2020-1
+#: doc/_i18n_security.py:77
 msgid ""
 "Buffer overflow when receiving a malformed IRC message 324 (channel mode)."
 msgstr ""
 "Bufferüberlauf beim Empfang einer fehlerhaften IRC-Nachricht 324 "
 "(Kanalmodus)."
 
-#: doc/_i18n_security.py:44
+#. Translators: WSA-2026-5, WSA-2017-1
+#: doc/_i18n_security.py:79
 msgid "Buffer overflow when removing quotes in DCC filename."
 msgstr "Bufferüberlauf beim Entfernen von Anführungszeichen im DCC-Dateinamen."
 
-#: doc/_i18n_security.py:45
+#. Translators: WSA-2004-1
+#: doc/_i18n_security.py:81
 msgid "Buffer overflows in build of strings."
 msgstr "Bufferüberlauf beim Erstellen von Strings."
 
-#: doc/_i18n_security.py:46
+#. Translators: WSA-2026-31
+#: doc/_i18n_security.py:83
 msgid ""
 "Bypass of TOTP and denial of service with invalid TOTP received from a relay "
 "client."
@@ -837,68 +874,83 @@ msgstr ""
 "Umgehung von TOTP und Denial of Service durch ungültiges TOTP, das von einem "
 "Relay-Client empfangen wird."
 
-#: doc/_i18n_security.py:47
+#. Translators: WSA-2026-17
+#: doc/_i18n_security.py:85
 msgid "Bypass of user authorization for start of DCC file transfer."
 msgstr ""
 "Umgehung der Benutzerautorisierung für den Start einer DCC-Dateiübertragung."
 
-#: doc/_i18n_security.py:48
+#. Translators: WSA-2026-23, WSA-2025-7, WSA-2025-6, WSA-2025-5, WSA-2025-4, WSA-2025-3, WSA-2025-2, WSA-2025-1
+#: doc/_i18n_security.py:87
 msgid "Core"
 msgstr "Kern"
 
-#: doc/_i18n_security.py:49
+#. Translators: WSA-2004-1
+#: doc/_i18n_security.py:89
 msgid "Core, IRC"
 msgstr "Kern, IRC"
 
-#: doc/_i18n_security.py:50
+#. Translators: WSA-2024-1
+#: doc/_i18n_security.py:91
 msgid "Core, Plugins"
 msgstr "Kern, Erweiterungen"
 
-#: doc/_i18n_security.py:51
+#. Translators: WSA-2006-1
+#: doc/_i18n_security.py:93
 msgid "Crash in API function infobar_printf."
 msgstr "Absturz in der API-Funktion infobar_printf."
 
-#: doc/_i18n_security.py:52
+#. Translators: WSA-2013-3
+#: doc/_i18n_security.py:95
 msgid "Crash on IRC commands sent via Relay."
 msgstr "Absturz bei IRC-Befehlen, die über Relay gesendet werden."
 
-#: doc/_i18n_security.py:53
+#. Translators: WSA-2025-8
+#: doc/_i18n_security.py:97
 msgid "Crash on malformed HTTP message in relay plugin, protocol \"api\"."
 msgstr ""
 "Absturz bei einer fehlerhaften HTTP-Nachricht in der Relay-Erweiterung, im "
 "Protokoll \"api\"."
 
-#: doc/_i18n_security.py:54
+#. Translators: WSA-2020-2
+#: doc/_i18n_security.py:99
 msgid "Crash on malformed IRC message 352 (WHO)."
 msgstr "Absturz bei einer fehlerhaften IRC-Nachricht 352 (WHO)."
 
-#: doc/_i18n_security.py:55
+#. Translators: WSA-2021-1
+#: doc/_i18n_security.py:101
 msgid "Crash on malformed websocket frame in relay plugin."
 msgstr ""
 "Absturz bei einem fehlerhaften Websocket-Frame in der Relay-Erweiterung."
 
-#: doc/_i18n_security.py:56
+#. Translators: WSA-2013-1
+#: doc/_i18n_security.py:103
 msgid "Crash on nicks monitored with /notify."
 msgstr "Absturz bei mit /notify überwachten Nicks."
 
-#: doc/_i18n_security.py:57
+#. Translators: WSA-2013-2
+#: doc/_i18n_security.py:105
 msgid "Crash on send of unknown commands to IRC server."
 msgstr "Absturz beim Senden unbekannter Befehle an den IRC-Server."
 
-#: doc/_i18n_security.py:58
+#. Translators: WSA-2012-1
+#: doc/_i18n_security.py:107
 msgid "Crash when decoding IRC colors."
 msgstr "Absturz beim Dekodieren von IRC-Farbcodes."
 
-#: doc/_i18n_security.py:59
+#. Translators: WSA-2009-1
+#: doc/_i18n_security.py:109
 msgid "Crash when receiving WeeChat color codes in IRC messages."
 msgstr ""
 "Absturz beim Empfang von WeeChat-Farbcodes innerhalb einer IRC-Nachricht."
 
-#: doc/_i18n_security.py:60
+#. Translators: WSA-2020-2
+#: doc/_i18n_security.py:111
 msgid "Crash when receiving a malformed IRC message 352 (WHO)."
 msgstr "Absturz beim Empfang einer fehlerhaften IRC-Nachricht 352 (WHO)."
 
-#: doc/_i18n_security.py:61
+#. Translators: WSA-2017-2
+#: doc/_i18n_security.py:113
 msgid ""
 "Date/time conversion specifiers are expanded after replacing buffer local "
 "variables in name of log files. In some cases, this can lead to an error in "
@@ -909,13 +961,15 @@ msgstr ""
 "einem Fehler in der Funktion strftime führen und einen Absturz verursachen, "
 "der durch einen uninitialisierten Buffer hervorgerufen wird."
 
-#: doc/_i18n_security.py:62
+#. Translators: WSA-2026-27
+#: doc/_i18n_security.py:115
 msgid "Denial of service with huge IRC messages received from a relay client."
 msgstr ""
 "Denial of Service durch sehr große IRC-Nachrichten, die von einem Relay-"
 "Client empfangen werden."
 
-#: doc/_i18n_security.py:63
+#. Translators: WSA-2026-32
+#: doc/_i18n_security.py:117
 msgid ""
 "Denial of service with many passwords in command init received from a relay "
 "client."
@@ -923,7 +977,8 @@ msgstr ""
 "Denial of Service durch viele Passwörter im Befehl init, die von einem Relay-"
 "Client empfangen werden."
 
-#: doc/_i18n_security.py:64
+#. Translators: WSA-2026-13
+#: doc/_i18n_security.py:119
 msgid ""
 "Disable batch capability: <code>/set irc.server_default.capabilities \"*,!"
 "batch\"</code>."
@@ -931,7 +986,8 @@ msgstr ""
 "Deaktivieren Sie die Batch-Funktionalität: <code>/set "
 "irc.server_default.capabilities \"*,!batch\"</code>."
 
-#: doc/_i18n_security.py:65
+#. Translators: WSA-2026-23
+#: doc/_i18n_security.py:121
 msgid ""
 "Do not use charset TSCII for decoding: check option "
 "<code>charset.default.decode</code> and the options in section \"decode\" of "
@@ -941,11 +997,13 @@ msgstr ""
 "die Option <code>charset.default.decode</code> und die Optionen im Abschnitt "
 "\"decode\" der Charset-Erweiterung, siehe: <code>/help charset</code>."
 
-#: doc/_i18n_security.py:66
+#. Translators: WSA-2026-8
+#: doc/_i18n_security.py:123
 msgid "Do not use command <code>/debug dump</code>."
 msgstr "Verwenden Sie den Befehl <code>/debug dump</code> nicht."
 
-#: doc/_i18n_security.py:67
+#. Translators: WSA-2013-1
+#: doc/_i18n_security.py:125
 msgid ""
 "Do not use command <code>/notify</code> with nicks containing formatting "
 "chars like \"%\"."
@@ -953,7 +1011,8 @@ msgstr ""
 "Verwenden Sie nicht den Befehl <code>/notify</code> mit Nicks, die "
 "Formatierungszeichen wie \"%\" enthalten."
 
-#: doc/_i18n_security.py:68
+#. Translators: WSA-2011-1
+#: doc/_i18n_security.py:127
 msgid ""
 "Due to insufficient check of TLS certificate in IRC plugin, man-in-the-"
 "middle attackers can spoof a server via an arbitrary certificate."
@@ -962,22 +1021,26 @@ msgstr ""
 "Erweiterung können Man-in-the-Middle-Angreifer einen Server über ein "
 "beliebiges Zertifikat fälschen."
 
-#: doc/_i18n_security.py:69
+#. Translators: WSA-2026-25
+#: doc/_i18n_security.py:129
 msgid ""
 "Evaluation of untrusted strings received from the IRC server or an IRC URL."
 msgstr ""
 "Auswertung nicht vertrauenswürdiger Zeichenketten, die vom IRC-Server oder "
 "über eine IRC-URL empfangen werden."
 
-#: doc/_i18n_security.py:70
+#. Translators: WSA-2026-23
+#: doc/_i18n_security.py:131
 msgid "Heap buffer overflow in charset conversion."
 msgstr "Heap-Bufferüberlauf bei der Zeichensatzkonvertierung."
 
-#: doc/_i18n_security.py:71
+#. Translators: WSA-2026-21
+#: doc/_i18n_security.py:133
 msgid "Heap buffer overflow in nick prefixes after a reconnection."
 msgstr "Heap-Bufferüberlauf bei Nick-Präfixen nach einer erneuten Verbindung."
 
-#: doc/_i18n_security.py:72
+#. Translators: WSA-2026-22
+#: doc/_i18n_security.py:135
 msgid ""
 "Heap buffer overflow in path of hdata sent to clients with \"weechat\" "
 "protocol."
@@ -985,32 +1048,39 @@ msgstr ""
 "Heap-Bufferüberlauf im Pfad von hdata, die an Clients mit dem Protokoll "
 "\"weechat\" gesendet werden."
 
-#: doc/_i18n_security.py:73
+#. Translators: WSA-2026-23, WSA-2026-22
+#: doc/_i18n_security.py:137
 msgid "Heap-based Buffer Overflow"
 msgstr "Heap-basierter Bufferüberlauf"
 
-#: doc/_i18n_security.py:74
+#. Translators: WSA-2026-33, WSA-2026-26, WSA-2026-25, WSA-2026-21, WSA-2026-13, WSA-2026-12, WSA-2026-5, WSA-2026-3, WSA-2020-3, WSA-2020-2, WSA-2020-1, WSA-2017-1, WSA-2013-2, WSA-2013-1, WSA-2012-1, WSA-2011-1, WSA-2009-1
+#: doc/_i18n_security.py:139
 msgid "IRC"
 msgstr "IRC"
 
-#: doc/_i18n_security.py:75
+#. Translators: WSA-2022-1
+#: doc/_i18n_security.py:141
 msgid "IRC, Plugins"
 msgstr "IRC, Erweiterungen"
 
-#: doc/_i18n_security.py:76
+#. Translators: WSA-2026-31, WSA-2026-26
+#: doc/_i18n_security.py:143
 msgid "Improper Authentication"
 msgstr "Unsachgemäße Authentifizierung"
 
-#: doc/_i18n_security.py:77
+#. Translators: WSA-2026-1
+#: doc/_i18n_security.py:145
 msgid "Improper Handling of Highly Compressed Data (Data Amplification)"
 msgstr ""
 "Unsachgemäßer Umgang mit stark komprimierten Daten (Datenamplifikation)"
 
-#: doc/_i18n_security.py:78
+#. Translators: WSA-2026-33, WSA-2026-28
+#: doc/_i18n_security.py:147
 msgid "Improper Input Validation"
 msgstr "Unsachgemäße Eingabevalidierung"
 
-#: doc/_i18n_security.py:79 doc/_i18n_security.py:80 doc/_i18n_security.py:81
+#. Translators: WSA-2026-15, WSA-2026-11, WSA-2026-6
+#: doc/_i18n_security.py:149
 msgid ""
 "Improper Limitation of a Pathname to a Restricted Directory (\"Path "
 "Traversal\")"
@@ -1018,7 +1088,8 @@ msgstr ""
 "Unzureichende Einschränkung eines Pfadnamens auf ein eingeschränktes "
 "Verzeichnis (\"Path Traversal\")"
 
-#: doc/_i18n_security.py:82
+#. Translators: WSA-2026-25
+#: doc/_i18n_security.py:151
 msgid ""
 "Improper Neutralization of Special Elements used in an Expression Language "
 "Statement"
@@ -1026,37 +1097,45 @@ msgstr ""
 "Unsachgemäße Neutralisierung spezieller Elemente in einer Anweisung einer "
 "Ausdruckssprache"
 
-#: doc/_i18n_security.py:83
+#. Translators: WSA-2026-35
+#: doc/_i18n_security.py:153
 msgid "Improper Validation of Array Index"
 msgstr "Unsachgemäße Validierung eines Array-Index"
 
-#: doc/_i18n_security.py:84
+#. Translators: WSA-2022-1, WSA-2011-1
+#: doc/_i18n_security.py:155
 msgid "Improper certificate validation"
 msgstr "Unsachgemäße Zertifikatsvalidierung"
 
-#: doc/_i18n_security.py:85
+#. Translators: WSA-2012-2
+#: doc/_i18n_security.py:157
 msgid "Improper input validation"
 msgstr "Unsachgemäße Eingabevalidierung"
 
-#: doc/_i18n_security.py:86
+#. Translators: WSA-2026-30
+#: doc/_i18n_security.py:159
 msgid "Incoming files and chats auto-accepted from a nick on the wrong server."
 msgstr ""
 "Eingehende Dateien und Chats von einem Nick auf dem falschen Server werden "
 "automatisch angenommen."
 
-#: doc/_i18n_security.py:87
+#. Translators: WSA-2026-17
+#: doc/_i18n_security.py:161
 msgid "Incorrect Authorization"
 msgstr "Ungültige Autorisierung"
 
-#: doc/_i18n_security.py:88
+#. Translators: WSA-2026-30
+#: doc/_i18n_security.py:163
 msgid "Incorrect Comparison"
 msgstr "Fehlerhafter Vergleich"
 
-#: doc/_i18n_security.py:89
+#. Translators: WSA-2025-3, WSA-2025-2, WSA-2025-1, WSA-2024-1
+#: doc/_i18n_security.py:165
 msgid "Integer Overflow or Wraparound"
 msgstr "Ganzzahlüberlauf oder -umbruch"
 
-#: doc/_i18n_security.py:90
+#. Translators: WSA-2025-3
+#: doc/_i18n_security.py:167
 msgid ""
 "Integer overflow happens in conversion of a version as string to an integer "
 "number, if the version is greater than 0x7FFFFFFF (127.255.255.255), so if "
@@ -1066,69 +1145,83 @@ msgstr ""
 "kommt es zu einem Integer-Überlauf, wenn die Version größer als 0x7FFFFFFF "
 "(127.255.255.255) ist, also mindestens 0x80000000 (128.0.0.0)."
 
-#: doc/_i18n_security.py:91
+#. Translators: WSA-2025-2
+#: doc/_i18n_security.py:169
 msgid "Integer overflow in base32 decode/encode functions."
 msgstr "Integer-Überlauf in Base32-Dekodierungs-/Kodierungsfunktionen."
 
-#: doc/_i18n_security.py:92
+#. Translators: WSA-2025-3
+#: doc/_i18n_security.py:171
 msgid "Integer overflow in conversion of version to an integer number."
 msgstr ""
 "Ganzzahlüberlauf bei der Umwandlung der Versionsnummer in eine Ganzzahl."
 
-#: doc/_i18n_security.py:93
+#. Translators: WSA-2024-1
+#: doc/_i18n_security.py:173
 msgid "Integer overflow in loops on lists."
 msgstr "Ganzzahlüberlauf beim Durchlaufen von Elementen in Listen."
 
-#: doc/_i18n_security.py:94
+#. Translators: WSA-2025-1
+#: doc/_i18n_security.py:175
 msgid "Integer overflow with decimal numbers in calculation of expression."
 msgstr "Ganzzahlüberlauf bei Dezimalzahlen in der Berechnung des Ausdrucks."
 
-#: doc/_i18n_security.py:95
+#. Translators: WSA-2026-11, WSA-2017-2
+#: doc/_i18n_security.py:177
 msgid "Logger"
 msgstr "Logger"
 
-#: doc/_i18n_security.py:96
+#. Translators: WSA-2026-24, WSA-2026-20, WSA-2026-19, WSA-2026-18, WSA-2026-16, WSA-2026-4, WSA-2026-3
+#: doc/_i18n_security.py:179
 msgid "Memory Allocation with Excessive Size Value"
 msgstr "Speicherzuweisung mit übermäßigem Größenwert"
 
-#: doc/_i18n_security.py:97
+#. Translators: WSA-2026-9
+#: doc/_i18n_security.py:181
 msgid "Memory leak in API relay, endpoint \"handshake\"."
 msgstr "Speicherleck im API-Relay, Endpunkt \"handshake\"."
 
-#: doc/_i18n_security.py:98
+#. Translators: WSA-2026-9
+#: doc/_i18n_security.py:183
 msgid "Missing Release of Memory after Effective Lifetime"
 msgstr "Fehlende Speicherfreigabe nach Ablauf der effektiven Lebensdauer"
 
-#: doc/_i18n_security.py:99
+#. Translators: WSA-2026-29
+#: doc/_i18n_security.py:185
 msgid ""
 "Missing check of the number of hash iterations received from a remote relay."
 msgstr ""
 "Fehlende Überprüfung der Anzahl der Hash-Iterationen, die von einem Remote-"
 "Relay empfangen wird."
 
-#: doc/_i18n_security.py:100
+#. Translators: WSA-2026-26
+#: doc/_i18n_security.py:187
 msgid "Missing checks in SASL authentication with SCRAM mechanisms."
 msgstr ""
 "Fehlende Überprüfungen bei der SASL-Authentifizierung mit SCRAM-Mechanismen."
 
-#: doc/_i18n_security.py:101
+#. Translators: WSA-2026-28
+#: doc/_i18n_security.py:189
 msgid ""
 "Missing checks of the resume position received in DCC RESUME and DCC ACCEPT."
 msgstr ""
 "Fehlende Überprüfung der Wiederaufnahmeposition, die mit DCC RESUME und DCC "
 "ACCEPT empfangen wird."
 
-#: doc/_i18n_security.py:102
+#. Translators: WSA-2026-19
+#: doc/_i18n_security.py:191
 msgid "Missing rejection of invalid websocket frames."
 msgstr "Fehlende Zurückweisung ungültiger WebSocket-Frames."
 
-#: doc/_i18n_security.py:103
+#. Translators: WSA-2026-24
+#: doc/_i18n_security.py:193
 msgid "Missing size limit for HTTP headers received from a client."
 msgstr ""
 "Fehlende Größenbeschränkung für HTTP-Header, die von einem Client empfangen "
 "werden."
 
-#: doc/_i18n_security.py:104
+#. Translators: WSA-2026-1
+#: doc/_i18n_security.py:195
 msgid ""
 "Missing size limit for the decompressed websocket frame in relay plugin, "
 "protocol \"api\"."
@@ -1136,7 +1229,8 @@ msgstr ""
 "Fehlende Größenlimitierung für den dekomprimierten WebSocket-Frame in der "
 "Relay-Erweiterung, Protokoll \"api\"."
 
-#: doc/_i18n_security.py:105
+#. Translators: WSA-2026-4
+#: doc/_i18n_security.py:197
 msgid ""
 "Missing size limit for the received websocket frame, HTTP message and HTTP "
 "body."
@@ -1144,7 +1238,8 @@ msgstr ""
 "Fehlende Größenbeschränkung für den empfangenen WebSocket-Frame, die HTTP-"
 "Nachricht und den HTTP-Body."
 
-#: doc/_i18n_security.py:106
+#. Translators: WSA-2026-3
+#: doc/_i18n_security.py:199
 msgid ""
 "Missing size limit for the unterminated IRC message or isupport value "
 "(message 005)."
@@ -1152,7 +1247,8 @@ msgstr ""
 "Fehlende Größenbeschränkung für die nicht abgeschlossene IRC-Nachricht oder "
 "den isupport-Wert (Nachricht 005)."
 
-#: doc/_i18n_security.py:107
+#. Translators: WSA-2026-18
+#: doc/_i18n_security.py:201
 msgid ""
 "Missing size limit for the unterminated Relay text message received from a "
 "client."
@@ -1160,67 +1256,81 @@ msgstr ""
 "Fehlende Größenbeschränkung für die vom Client empfangene, nicht "
 "abgeschlossene Relay-Textnachricht."
 
-#: doc/_i18n_security.py:108
+#. Translators: WSA-2026-16
+#: doc/_i18n_security.py:203
 msgid "Missing size limit for the unterminated Xfer chat message."
 msgstr ""
 "Fehlende Größenbeschränkung für die nicht abgeschlossene Xfer-Chatnachricht."
 
-#: doc/_i18n_security.py:109
+#. Translators: WSA-2026-20
+#: doc/_i18n_security.py:205
 msgid "Missing size limit of data queued for sending to clients."
 msgstr ""
 "Fehlende Größenbeschränkung für Daten, die für den Versand an Clients in der "
 "Warteschlange stehen."
 
-#: doc/_i18n_security.py:110
+#. Translators: WSA-2025-8
+#: doc/_i18n_security.py:207
 msgid "NULL Pointer Dereference"
 msgstr "Nullzeiger-Dereferenzierung"
 
-#: doc/_i18n_security.py:111
+#. Translators: WSA-2026-2
+#: doc/_i18n_security.py:209
 msgid "Non-constant time password/hash comparison."
 msgstr "Passwort-/Hash-Vergleich mit nicht-konstanter Laufzeit."
 
-#: doc/_i18n_security.py:112
+#. Translators: WSA-2026-2
+#: doc/_i18n_security.py:211
 msgid "Observable Timing Discrepancy"
 msgstr "Beobachtbare zeitliche Diskrepanz"
 
-#: doc/_i18n_security.py:113
+#. Translators: WSA-2026-8, WSA-2026-7, WSA-2026-5, WSA-2025-7, WSA-2025-5, WSA-2021-1, WSA-2020-2, WSA-2009-1
+#: doc/_i18n_security.py:213
 msgid "Out-of-bounds read"
 msgstr "Lesezugriff außerhalb des zulässigen Bereichs"
 
-#: doc/_i18n_security.py:114
+#. Translators: WSA-2026-21, WSA-2025-6, WSA-2025-4, WSA-2020-3, WSA-2020-1, WSA-2017-1, WSA-2012-1, WSA-2004-1
+#: doc/_i18n_security.py:215
 msgid "Out-of-bounds write"
 msgstr "Schreibzugriff außerhalb des zulässigen Bereichs"
 
-#: doc/_i18n_security.py:115
+#. Translators: WSA-2011-1
+#: doc/_i18n_security.py:217
 msgid "Possible man-in-the-middle attack in TLS connection to IRC server."
 msgstr "Möglicher Man-in-the-Middle-Angriff in TLS-Verbindung zum IRC-Server."
 
-#: doc/_i18n_security.py:116
+#. Translators: WSA-2022-1
+#: doc/_i18n_security.py:219
 msgid "Possible man-in-the-middle attack in TLS connection to servers."
 msgstr "Möglicher Man-in-the-Middle-Angriff bei TLS-Verbindung zu Servern."
 
-#: doc/_i18n_security.py:117
+#. Translators: WSA-2026-35, WSA-2026-32, WSA-2026-31, WSA-2026-29, WSA-2026-27, WSA-2026-24, WSA-2026-22, WSA-2026-20, WSA-2026-19, WSA-2026-18, WSA-2026-14, WSA-2026-10, WSA-2026-9, WSA-2026-8, WSA-2026-4, WSA-2026-1, WSA-2025-8, WSA-2021-1, WSA-2013-3
+#: doc/_i18n_security.py:221
 msgid "Relay"
 msgstr "Relay"
 
-#: doc/_i18n_security.py:118
+#. Translators: WSA-2012-2
+#: doc/_i18n_security.py:223
 msgid "Remote execution of commands via scripts."
 msgstr "Remote-Ausführung von Befehlen über Skripte."
 
 # noqa:double-words
-#: doc/_i18n_security.py:119
+#. Translators: WSA-2012-2
+#: doc/_i18n_security.py:225
 msgid "Remove/unload all scripts calling the API function hook_process."
 msgstr ""
 "Entfernen/beenden Sie alle Skripte, die die API-Funktion hook_process nutzen."
 
 # noqa:double-words
-#: doc/_i18n_security.py:120
+#. Translators: WSA-2006-1
+#: doc/_i18n_security.py:227
 msgid "Remove/unload all scripts calling the API function infobar_printf."
 msgstr ""
 "Entfernen/beenden Sie alle Skripte, die die API-Funktion infobar_printf "
 "nutzen."
 
-#: doc/_i18n_security.py:121
+#. Translators: WSA-2026-33
+#: doc/_i18n_security.py:229
 msgid ""
 "Sender of IRC message removed with an incomplete WeeChat color code in a "
 "message tag."
@@ -1228,7 +1338,8 @@ msgstr ""
 "Absender einer IRC-Nachricht wird durch einen unvollständigen WeeChat-"
 "Farbcode in einem Nachrichten-Tag entfernt."
 
-#: doc/_i18n_security.py:122
+#. Translators: WSA-2026-25
+#: doc/_i18n_security.py:231
 msgid ""
 "Some values coming from untrusted sources are evaluated, so a string like "
 "<code>${...}</code> in these values is replaced by the evaluated expression, "
@@ -1290,23 +1401,27 @@ msgstr ""
 "Ausdrücken wie <code>${repeat:...}</code> eine hohe CPU- und "
 "Speicherauslastung verursachen."
 
-#: doc/_i18n_security.py:123
+#. Translators: WSA-2026-12
+#: doc/_i18n_security.py:233
 msgid "Stack buffer overflow when building a JOIN command with channel keys."
 msgstr ""
 "Stack-Bufferüberlauf beim Erstellen eines JOIN-Befehls mit Kanalschlüsseln."
 
-#: doc/_i18n_security.py:124
+#. Translators: WSA-2026-12
+#: doc/_i18n_security.py:235
 msgid "Stack-based Buffer Overflow"
 msgstr "Stack-basierter Bufferüberlauf"
 
-#: doc/_i18n_security.py:125
+#. Translators: WSA-2006-1
+#: doc/_i18n_security.py:237
 msgid ""
 "Strings are built with uncontrolled format in API function infobar_printf."
 msgstr ""
 "Zeichenketten werden mit unkontrolliertem Format in der API-Funktion "
 "infobar_printf erstellt."
 
-#: doc/_i18n_security.py:126
+#. Translators: WSA-2013-3
+#: doc/_i18n_security.py:239
 msgid ""
 "Strings are built with uncontrolled format when IRC commands are redirected "
 "by relay plugin. If the output or redirected command contains formatting "
@@ -1317,7 +1432,8 @@ msgstr ""
 "umgeleitete Befehl Formatierungszeichen wie \"%\" enthält, kann dies zu "
 "einem Absturz von WeeChat führen."
 
-#: doc/_i18n_security.py:127
+#. Translators: WSA-2013-1
+#: doc/_i18n_security.py:241
 msgid ""
 "Strings are built with uncontrolled format when nicks containing \"%\" are "
 "monitored with command <code>/notify</code>."
@@ -1325,7 +1441,8 @@ msgstr ""
 "Strings werden mit unkontrolliertem Format erstellt, wenn Nicks, die \"%\" "
 "enthalten, mit dem Befehl <code>/notify</code> überwacht werden."
 
-#: doc/_i18n_security.py:128
+#. Translators: WSA-2013-2
+#: doc/_i18n_security.py:243
 msgid ""
 "Strings are built with uncontrolled format when unknown IRC commands are "
 "sent to server, if option <code>irc.network.send_unknown_commands</code> is "
@@ -1335,7 +1452,8 @@ msgstr ""
 "IRC-Befehle an den Server gesendet werden, wenn die Option "
 "<code>irc.network.send_unknown_commands</code> aktiviert ist."
 
-#: doc/_i18n_security.py:129
+#. Translators: WSA-2026-33
+#: doc/_i18n_security.py:245
 msgid ""
 "The IRC plugin removes WeeChat color codes from messages received from the "
 "server, before parsing them.\n"
@@ -1370,7 +1488,8 @@ msgstr ""
 "Mit der Fehlerbehebung wird nur der gültige Teil eines WeeChat-Farbcodes "
 "entfernt, und die nachfolgenden Zeichen bleiben erhalten."
 
-#: doc/_i18n_security.py:130
+#. Translators: WSA-2026-9
+#: doc/_i18n_security.py:247
 msgid ""
 "The messages received on \"handshake\" endpoint, which does not require "
 "authentication, are not freed if the content is not a JSON object (for "
@@ -1388,7 +1507,8 @@ msgstr ""
 "erschöpfen. Dies kann dazu führen, dass der WeeChat-Prozess vom OOM-Killer "
 "beendet wird."
 
-#: doc/_i18n_security.py:131
+#. Translators: WSA-2026-30
+#: doc/_i18n_security.py:249
 msgid ""
 "The option <code>xfer.file.auto_accept_nicks</code> is a list of nicks for "
 "which incoming files and chats are automatically accepted, with the format "
@@ -1425,7 +1545,8 @@ msgstr ""
 "senden, die automatisch im Download-Verzeichnis gespeichert werden, oder DCC-"
 "Chats starten."
 
-#: doc/_i18n_security.py:132
+#. Translators: WSA-2026-23
+#: doc/_i18n_security.py:251
 msgid ""
 "The output buffer used for charset conversion was allocated with 4 bytes per "
 "input byte, but some charsets like <code>TSCII</code> produce more (up to 12 "
@@ -1451,7 +1572,8 @@ msgstr ""
 "Hinweis: Der Standard-Dekodierungszeichensatz <code>iso-8859-1</code> ist "
 "nicht betroffen."
 
-#: doc/_i18n_security.py:133
+#. Translators: WSA-2026-22
+#: doc/_i18n_security.py:253
 msgid ""
 "The path of hdata returned to the client with the \"weechat\" protocol is "
 "built in a buffer allocated with twice the length of the path received, but "
@@ -1468,7 +1590,8 @@ msgstr ""
 "ein authentifizierter Client mit einem Pfad, der viele solcher Variablen "
 "enthält, außerhalb der Grenzen schreiben kann."
 
-#: doc/_i18n_security.py:134
+#. Translators: WSA-2026-31
+#: doc/_i18n_security.py:255
 msgid ""
 "The relay plugin can require a Time-based One-Time Password (TOTP) as "
 "secondary authentication factor, when the option "
@@ -1545,7 +1668,8 @@ msgstr ""
 "vor dem Aufruf der Info prüfen, dass das TOTP die erwartete Anzahl an "
 "Ziffern hat und nur Ziffern enthält."
 
-#: doc/_i18n_security.py:135
+#. Translators: WSA-2026-32
+#: doc/_i18n_security.py:257
 msgid ""
 "The relay plugin checks the password received from a client in the command "
 "<code>init</code> of the <code>weechat</code> protocol, as plain text "
@@ -1610,7 +1734,8 @@ msgstr ""
 "Ein neuer Abschnitt in der Benutzeranleitung beschreibt, wie das Relay vor "
 "Missbrauch geschützt werden kann."
 
-#: doc/_i18n_security.py:136
+#. Translators: WSA-2026-27
+#: doc/_i18n_security.py:259
 msgid ""
 "The relay plugin does not limit the length of IRC messages received from a "
 "client connected with the <code>irc</code> protocol: each message is fully "
@@ -1646,7 +1771,8 @@ msgstr ""
 "sind, ignoriert, und WeeChat antwortet, wie IRC-Server, mit Numeric 417 "
 "(<code>ERR_INPUTTOOLONG</code>)."
 
-#: doc/_i18n_security.py:137
+#. Translators: WSA-2026-19
+#: doc/_i18n_security.py:261
 msgid ""
 "The relay plugin fails to reject invalid websocket frames.\n"
 "<br>\n"
@@ -1659,7 +1785,8 @@ msgstr ""
 "Auslastung des Arbeitsspeichers führen, wodurch der WeeChat-Prozess vom OOM-"
 "Killer beendet werden kann."
 
-#: doc/_i18n_security.py:138
+#. Translators: WSA-2026-34
+#: doc/_i18n_security.py:263
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1681,7 +1808,8 @@ msgstr ""
 "<code>/help weechat.plugin.autoload</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:139
+#. Translators: WSA-2026-35
+#: doc/_i18n_security.py:265
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1701,7 +1829,8 @@ msgstr ""
 "beginnt mit <code>https://</code>), siehe: <code>/help remote</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:140
+#. Translators: WSA-2026-29
+#: doc/_i18n_security.py:267
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1721,7 +1850,8 @@ msgstr ""
 "<code>relay.remote.xxx.tls_verify</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:141
+#. Translators: WSA-2026-26
+#: doc/_i18n_security.py:269
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1748,7 +1878,8 @@ msgstr ""
 "damit ein Offline-Wörterbuchangriff wirkungslos bleibt</li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:142
+#. Translators: WSA-2026-1
+#: doc/_i18n_security.py:271
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1775,7 +1906,8 @@ msgstr ""
 "li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:143
+#. Translators: WSA-2026-28
+#: doc/_i18n_security.py:273
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1799,7 +1931,8 @@ msgstr ""
 "einer wiederaufgenommenen Übertragung empfangen wurden</li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:144
+#. Translators: WSA-2026-27
+#: doc/_i18n_security.py:275
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1822,7 +1955,8 @@ msgstr ""
 "relay</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:145
+#. Translators: WSA-2026-32
+#: doc/_i18n_security.py:277
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1851,7 +1985,8 @@ msgstr ""
 "relay.network.password_hash_algo</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:146
+#. Translators: WSA-2026-30
+#: doc/_i18n_security.py:279
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1869,7 +2004,8 @@ msgstr ""
 "anderen Servernamens ist, siehe: <code>/server list</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:147
+#. Translators: WSA-2026-25
+#: doc/_i18n_security.py:281
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1898,7 +2034,8 @@ msgstr ""
 "allpv</code> und <code>/allserv</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:148
+#. Translators: WSA-2026-10
+#: doc/_i18n_security.py:283
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1920,7 +2057,8 @@ msgstr ""
 "siehe: <code>/help relay.network.allowed_ips</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:149 doc/_i18n_security.py:150
+#. Translators: WSA-2026-9, WSA-2025-8
+#: doc/_i18n_security.py:285
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1942,7 +2080,8 @@ msgstr ""
 "siehe: <code>/help relay.network.allowed_ips</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:151
+#. Translators: WSA-2026-22
+#: doc/_i18n_security.py:287
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1961,8 +2100,8 @@ msgstr ""
 "li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:152 doc/_i18n_security.py:153
-#: doc/_i18n_security.py:154
+#. Translators: WSA-2026-4, WSA-2026-2, WSA-2021-1
+#: doc/_i18n_security.py:289
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -1982,7 +2121,8 @@ msgstr ""
 "zuzulassen, siehe: <code>/help relay.network.allowed_ips</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:155
+#. Translators: WSA-2026-31
+#: doc/_i18n_security.py:291
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -2014,7 +2154,8 @@ msgstr ""
 "relay.network.password</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:156
+#. Translators: WSA-2013-2
+#: doc/_i18n_security.py:293
 msgid ""
 "There are multiple ways to mitigate this issue:\n"
 "<ul>\n"
@@ -2032,7 +2173,8 @@ msgstr ""
 "unbekannte Befehle an den Server senden.</li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:157
+#. Translators: WSA-2026-33
+#: doc/_i18n_security.py:295
 msgid ""
 "To mitigate this issue, disable the capability <code>message-tags</code> "
 "(this also disables the features using it, like the typing status), then "
@@ -2057,7 +2199,8 @@ msgstr ""
 "irc.server_default.capabilities</code></li>\n"
 "</ul>"
 
-#: doc/_i18n_security.py:158
+#. Translators: WSA-2012-1
+#: doc/_i18n_security.py:297
 msgid ""
 "Turn off handling of colors in incoming IRC messages: <code>/set "
 "irc.network.colors_receive off</code>."
@@ -2065,7 +2208,8 @@ msgstr ""
 "Farbdarstellung in eingehenden IRC-Nachrichten deaktivieren: <code>/set "
 "irc.network.colors_receive off</code>."
 
-#: doc/_i18n_security.py:159
+#. Translators: WSA-2026-6
+#: doc/_i18n_security.py:299
 msgid ""
 "Turn off option to include nick in filename: <code>/set "
 "xfer.file.use_nick_in_filename off</code>."
@@ -2073,11 +2217,13 @@ msgstr ""
 "Option zum Einbeziehen des Nicknamens in den Dateinamen deaktivieren: <code>/"
 "set xfer.file.use_nick_in_filename off</code>."
 
-#: doc/_i18n_security.py:160
+#. Translators: WSA-2026-29
+#: doc/_i18n_security.py:301
 msgid "Uncontrolled Resource Consumption"
 msgstr "Unkontrollierter Ressourcenverbrauch"
 
-#: doc/_i18n_security.py:161
+#. Translators: WSA-2026-24
+#: doc/_i18n_security.py:303
 msgid ""
 "Unload relay plugin with command: /plugin unload relay and see: <code>/help "
 "weechat.plugin.autoload</code>."
@@ -2085,7 +2231,8 @@ msgstr ""
 "Entfernen Sie die Relay-Erweiterung mit dem Befehl: /plugin unload relay und "
 "siehe: <code>/help weechat.plugin.autoload</code>."
 
-#: doc/_i18n_security.py:162
+#. Translators: WSA-2026-20, WSA-2026-19, WSA-2026-18
+#: doc/_i18n_security.py:305
 msgid ""
 "Unload relay plugin with command: <code>/plugin unload relay</code> and see: "
 "<code>/help weechat.plugin.autoload</code>."
@@ -2093,7 +2240,8 @@ msgstr ""
 "Entfernen Sie die Relay-Erweiterung mit dem Befehl: <code>/plugin unload "
 "relay</code> und siehe: <code>/help weechat.plugin.autoload</code>."
 
-#: doc/_i18n_security.py:163
+#. Translators: WSA-2026-17, WSA-2026-16, WSA-2026-15, WSA-2026-7
+#: doc/_i18n_security.py:307
 msgid ""
 "Unload xfer plugin with command: <code>/plugin unload xfer</code> and see: "
 "<code>/help weechat.plugin.autoload</code>."
@@ -2101,7 +2249,8 @@ msgstr ""
 "Entfernen Sie die Xfer-Erweiterung mit dem Befehl: <code>/plugin unload "
 "xfer</code> und siehe: <code>/help weechat.plugin.autoload</code>."
 
-#: doc/_i18n_security.py:164
+#. Translators: WSA-2012-2
+#: doc/_i18n_security.py:309
 msgid ""
 "Untrusted command for function hook_process could lead to execution of "
 "commands, because of shell expansions (so the problem is only caused by some "
@@ -2112,16 +2261,19 @@ msgstr ""
 "Problem betrifft nur einige Skripte und ist im engeren Sinne kein Fehler von "
 "WeeChat)."
 
-#: doc/_i18n_security.py:165
+#. Translators: WSA-2026-14, WSA-2026-13
+#: doc/_i18n_security.py:311
 msgid "Use After Free"
 msgstr "Use-after-Free"
 
-#: doc/_i18n_security.py:166
+#. Translators: WSA-2017-2
+#: doc/_i18n_security.py:313
 msgid "Use of invalid pointer in build of log filename."
 msgstr ""
 "Verwendung eines ungültigen Zeigers beim Erstellen des Protokolldateinamens."
 
-#: doc/_i18n_security.py:167
+#. Translators: WSA-2026-14
+#: doc/_i18n_security.py:315
 msgid ""
 "Use-after-free and double free when a remote relay sends an event with an "
 "array as body."
@@ -2129,7 +2281,8 @@ msgstr ""
 "\"Use-after-free\"- und \"Double-free\"-Fehler, wenn ein Remote-Relay ein "
 "Ereignis mit einem Array als Body sendet."
 
-#: doc/_i18n_security.py:168
+#. Translators: WSA-2026-13
+#: doc/_i18n_security.py:317
 msgid ""
 "Use-after-free in the irc plugin when a batched message disconnects the "
 "server."
@@ -2137,7 +2290,8 @@ msgstr ""
 "Use-after-Free-Schwachstelle in der IRC-Erweiterung, wenn eine gebündelte "
 "Nachricht zur Trennung der Serververbindung führt."
 
-#: doc/_i18n_security.py:169
+#. Translators: WSA-2026-2
+#: doc/_i18n_security.py:319
 msgid ""
 "WeeChat uses non-constant time password/hash comparison in the Relay plugin "
 "and in TOTP validation.\n"
@@ -2151,7 +2305,8 @@ msgstr ""
 "Dies könnte einem Angreifer ermöglichen, ein Passwort, einen Hash oder ein "
 "TOTP zu erraten und die Relay-Authentifizierung zu umgehen."
 
-#: doc/_i18n_security.py:170
+#. Translators: WSA-2026-28
+#: doc/_i18n_security.py:321
 msgid ""
 "When a DCC file transfer is resumed (option <code>xfer.file.auto_resume</"
 "code>, enabled by default), WeeChat sends a DCC RESUME message with the size "
@@ -2202,7 +2357,8 @@ msgstr ""
 "einer Datei wird eine Position akzeptiert, die größer oder gleich der "
 "Dateigröße ist."
 
-#: doc/_i18n_security.py:171
+#. Translators: WSA-2026-35
+#: doc/_i18n_security.py:323
 msgid ""
 "When a WeeChat color code with an invalid background color (number 17 to 99) "
 "is displayed, WeeChat reads and writes memory outside of its color tables, "
@@ -2223,7 +2379,8 @@ msgstr ""
 "oder ein Angreifer bei einer Verbindung ohne TLS kann die verbundenen "
 "WeeChat-Clients zum Absturz bringen."
 
-#: doc/_i18n_security.py:172
+#. Translators: WSA-2026-13
+#: doc/_i18n_security.py:325
 msgid ""
 "When a batch message is received and one of the messages causes a "
 "disconnection from the server, the remaining messages are reading data that "
@@ -2233,7 +2390,8 @@ msgstr ""
 "Nachrichten einen Verbindungsabbruch zum Server verursacht, greifen die "
 "verbleibenden Nachrichten auf Daten zu, die bereits freigegeben wurden."
 
-#: doc/_i18n_security.py:173
+#. Translators: WSA-2026-34
+#: doc/_i18n_security.py:327
 msgid ""
 "When an IRC user offers a file with a passive DCC (reverse DCC), the xfer "
 "plugin opens a socket for this transfer.\n"
@@ -2291,7 +2449,8 @@ msgstr ""
 "vor Ablauf des Zeitlimits (Option <code>xfer.network.timeout</code>) "
 "empfangen wird."
 
-#: doc/_i18n_security.py:174
+#. Translators: WSA-2026-29
+#: doc/_i18n_security.py:329
 msgid ""
 "When connecting to a remote relay (command <code>/remote</code>), WeeChat "
 "sends a handshake request and the remote replies with the password hash "
@@ -2326,7 +2485,8 @@ msgstr ""
 "andernfalls schlägt der Handshake fehl und WeeChat trennt die Verbindung zur "
 "Gegenstelle."
 
-#: doc/_i18n_security.py:175
+#. Translators: WSA-2026-1
+#: doc/_i18n_security.py:331
 msgid ""
 "When decompressing a websocket frame received from a Relay client with "
 "\"api\" protocol and permessage-deflate enabled, WeeChat allocates memory "
@@ -2343,7 +2503,8 @@ msgstr ""
 "Arbeitsspeichers führen, woraufhin der WeeChat-Prozess vom OOM-Killer "
 "beendet werden kann."
 
-#: doc/_i18n_security.py:176
+#. Translators: WSA-2026-8
+#: doc/_i18n_security.py:333
 msgid ""
 "When dumping Relay data with <code>/debug dump</code> or <code>/debug dump "
 "relay</code>, any HTTP request with path_items defined causes an out-of-"
@@ -2353,7 +2514,8 @@ msgstr ""
 "debug dump relay</code> führt jeder HTTP-Request mit definierten path_items "
 "zu einem Lesezugriff außerhalb der zulässigen Grenzen (Out-of-Bounds Read)."
 
-#: doc/_i18n_security.py:177
+#. Translators: WSA-2026-20
+#: doc/_i18n_security.py:335
 msgid ""
 "When queuing data of sending to clients, the Relay plugin builds a partial "
 "buffer.\n"
@@ -2372,7 +2534,8 @@ msgstr ""
 "sendet, kann zu einer Auslastung des Arbeitsspeichers führen, wodurch der "
 "WeeChat-Prozess vom OOM-Killer beendet werden kann."
 
-#: doc/_i18n_security.py:178
+#. Translators: WSA-2026-6
+#: doc/_i18n_security.py:337
 msgid ""
 "When receiving a DCC file, the filename built contains the remote nick (the "
 "option <code>xfer.file.use_nick_in_filename</code> is on by default).\n"
@@ -2394,7 +2557,8 @@ msgstr ""
 "mit demselben Namen, wird daher ein Suffix wie \".1\" an den Dateinamen "
 "angehängt."
 
-#: doc/_i18n_security.py:179
+#. Translators: WSA-2026-15
+#: doc/_i18n_security.py:339
 msgid ""
 "When receiving a DCC file, the filename may contain directory separator that "
 "is not the platform-native one (for example \"/\" received on Windows or \"\\"
@@ -2414,7 +2578,8 @@ msgstr ""
 "Xfer überschreibt niemals vorhandene Dateien; existiert bereits eine Datei "
 "mit demselben Namen, wird ein Suffix wie \".1\" an den Dateinamen angehängt."
 
-#: doc/_i18n_security.py:180
+#. Translators: WSA-2026-18
+#: doc/_i18n_security.py:341
 msgid ""
 "When receiving a text message from a client, the Relay plugin builds a "
 "partial buffer until the end of text is found.\n"
@@ -2434,7 +2599,8 @@ msgstr ""
 "einer Auslastung des Arbeitsspeichers führen, wodurch der WeeChat-Prozess "
 "vom OOM-Killer beendet werden kann."
 
-#: doc/_i18n_security.py:181
+#. Translators: WSA-2026-24
+#: doc/_i18n_security.py:343
 msgid ""
 "When receiving an HTTP request from a client, the Relay plugin keeps all the "
 "header lines received until the end of headers is found.\n"
@@ -2457,7 +2623,8 @@ msgstr ""
 "an Headerzeilen sendet, kann zu einer Auslastung des Arbeitsspeichers "
 "führen, wodurch der WeeChat-Prozess vom OOM-Killer beendet werden kann."
 
-#: doc/_i18n_security.py:182
+#. Translators: WSA-2026-3
+#: doc/_i18n_security.py:345
 msgid ""
 "When receiving data on the socket, the IRC plugin builds a partial message "
 "until \"\\r\\n\" is found.\n"
@@ -2477,7 +2644,8 @@ msgstr ""
 "(\"\\r\\n\") sendet, kann zu einer Auslastung des Arbeitsspeichers führen, "
 "wodurch der WeeChat-Prozess vom OOM-Killer beendet werden kann."
 
-#: doc/_i18n_security.py:183
+#. Translators: WSA-2026-16
+#: doc/_i18n_security.py:347
 msgid ""
 "When receiving part of Xfer chat message, the Xfer plugin builds a partial "
 "buffer until the end of message is found.\n"
@@ -2497,7 +2665,8 @@ msgstr ""
 "kann zu einer Auslastung des Arbeitsspeichers führen, wodurch der WeeChat-"
 "Prozess vom OOM-Killer beendet werden kann."
 
-#: doc/_i18n_security.py:184
+#. Translators: WSA-2026-4
+#: doc/_i18n_security.py:349
 msgid ""
 "When receiving part of websocket frame, HTTP message or HTTP body, the Relay "
 "plugin builds a partial buffer until the end of data is found.\n"
@@ -2519,7 +2688,8 @@ msgstr ""
 "Auslastung des Arbeitsspeichers führen, wodurch der WeeChat-Prozess vom OOM-"
 "Killer beendet werden kann."
 
-#: doc/_i18n_security.py:185
+#. Translators: WSA-2026-17
+#: doc/_i18n_security.py:351
 msgid ""
 "When resuming a DCC file transfer, a peer can start it without user manual "
 "acceptance."
@@ -2527,7 +2697,8 @@ msgstr ""
 "Bei der Wiederaufnahme einer DCC-Dateiübertragung kann ein Peer sie ohne "
 "manuelle Bestätigung des Benutzers starten."
 
-#: doc/_i18n_security.py:186
+#. Translators: WSA-2026-21
+#: doc/_i18n_security.py:353
 msgid ""
 "When the IRC server sends an empty PREFIX in message 005 and the connection "
 "is lost before message 001, the nicks are kept with 1-byte prefixes while "
@@ -2548,7 +2719,8 @@ msgstr ""
 "PREFIX senden, daher dürfte das Problem auf böswillige IRC-Server beschränkt "
 "sein."
 
-#: doc/_i18n_security.py:187
+#. Translators: WSA-2026-11
+#: doc/_i18n_security.py:355
 msgid ""
 "When writing a log file, a specific char used internally as separator may be "
 "used to forge a new path that can be outside the path configured by the "
@@ -2559,7 +2731,8 @@ msgstr ""
 "konstruieren, der außerhalb des über die Option <code>logger.file.path</"
 "code> konfigurierten Pfads liegt."
 
-#: doc/_i18n_security.py:188
+#. Translators: WSA-2026-26
+#: doc/_i18n_security.py:357
 msgid ""
 "With SASL mechanisms <code>scram-sha-1</code>, <code>scram-sha-256</code> "
 "and <code>scram-sha-512</code>, the IRC plugin does not properly check the "
@@ -2603,7 +2776,8 @@ msgstr ""
 "Überprüfungen hebeln daher den Schutz aus, den Benutzer erwarten, die diese "
 "Mechanismen wählen."
 
-#: doc/_i18n_security.py:189
+#. Translators: WSA-2020-2
+#: doc/_i18n_security.py:359
 #, python-brace-format
 msgid ""
 "With WeeChat ≥ 1.1, you can create a trigger:\n"
@@ -2623,7 +2797,8 @@ msgstr ""
 "aktualisieren."
 
 # noqa:punc-space-id;punc-space-str
-#: doc/_i18n_security.py:190
+#. Translators: WSA-2017-1
+#: doc/_i18n_security.py:361
 msgid ""
 "With WeeChat ≥ 1.1, you can create a trigger:\n"
 "\n"
@@ -2643,28 +2818,33 @@ msgstr ""
 "Bei älteren Versionen gibt es keine Lösungsmöglichkeit, Sie müssen WeeChat "
 "aktualisieren."
 
-#: doc/_i18n_security.py:191
+#. Translators: WSA-2026-15, WSA-2026-6
+#: doc/_i18n_security.py:363
 msgid "Write of DCC file received outside of configured download path."
 msgstr ""
 "Schreiben einer DCC-Datei, die außerhalb des konfigurierten Download-Pfads "
 "empfangen wurde."
 
-#: doc/_i18n_security.py:192
+#. Translators: WSA-2026-11
+#: doc/_i18n_security.py:365
 msgid "Write of logger file outside of configured path."
 msgstr "Schreiben der Logger-Datei außerhalb des konfigurierten Pfads."
 
-#: doc/_i18n_security.py:193
+#. Translators: WSA-2026-34, WSA-2026-30, WSA-2026-28, WSA-2026-17, WSA-2026-16, WSA-2026-15, WSA-2026-7, WSA-2026-6
+#: doc/_i18n_security.py:367
 msgid "Xfer"
 msgstr "Xfer"
 
-#: doc/_i18n_security.py:194
+#. Translators: WSA-2013-3
+#: doc/_i18n_security.py:369
 msgid ""
 "You can remove all relays of type \"irc\", see <code>/help relay</code>."
 msgstr ""
 "Sie können alle Relays vom Typ \"irc\" entfernen, siehe <code>/help relay</"
 "code>."
 
-#: doc/_i18n_security.py:195
+#. Translators: WSA-2017-2
+#: doc/_i18n_security.py:371
 msgid ""
 "You can unload the logger plugin, thus stopping recording of all buffers: "
 "<code>/plugin unload logger</code>."

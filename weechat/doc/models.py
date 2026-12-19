@@ -413,7 +413,7 @@ def handler_doc_saved(sender, **kwargs):
 
 def handler_security_saved(sender, **kwargs):
     """Write file _i18n_security.py with security issues to translate."""
-    strings = []
+    wsa_by_string = {}
     for security in Security.objects.filter(visible=1).order_by('-date'):
         fields = (
             security.cwe_text,
@@ -422,7 +422,15 @@ def handler_security_saved(sender, **kwargs):
             security.description,
             security.mitigation,
         )
-        strings.extend([field for field in fields if field])
+        for field in fields:
+            if field:
+                wsa_list = wsa_by_string.setdefault(field, [])
+                if security.wsa not in wsa_list:
+                    wsa_list.append(security.wsa)
+    strings = [
+        (string, ', '.join(wsa_list))
+        for string, wsa_list in wsa_by_string.items()
+    ]
     i18n_autogen('doc', 'security', strings)
 
 
