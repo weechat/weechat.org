@@ -7,6 +7,8 @@
 import datetime
 from dataclasses import dataclass
 
+from django.db.models import Value
+from django.db.models.functions import Concat
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from django.utils.safestring import mark_safe
@@ -29,6 +31,9 @@ KEY_ORDER_BY_DESC = (
     'added',
     'updated',
 )
+
+# tags with a comma on both sides, to search an exact tag with ",tag,"
+ALL_TAGS = Concat(Value(','), 'tags', Value(','))
 
 PYGMENTS_LEXER = {
     'pl': 'perl',
@@ -71,27 +76,28 @@ def scripts(request, sort_key='popularity', filter_name='', filter_value=''):
         return item[0].lower()
 
     script_list = (Script.objects.filter(approved=True)
+                   .alias(all_tags=ALL_TAGS)
                    .order_by(*get_sort_key(sort_key)))
     if filter_name == 'tag':
         script_list = (script_list
-                       .filter(tags__regex=rf'(^|,){filter_value}($|,)'))
+                       .filter(all_tags__contains=f',{filter_value},'))
     elif filter_name == 'language':
         if filter_value == 'python2-compatible':
             script_list = (script_list
                            .filter(language='python')
-                           .filter(tags__regex=r'(^|,)py2($|,)'))
+                           .filter(all_tags__contains=',py2,'))
         elif filter_value == 'python2-only':
             script_list = (script_list
                            .filter(language='python')
-                           .exclude(tags__regex=r'(^|,)py3($|,)'))
+                           .exclude(all_tags__contains=',py3,'))
         elif filter_value == 'python3-compatible':
             script_list = (script_list
                            .filter(language='python')
-                           .filter(tags__regex=r'(^|,)py3($|,)'))
+                           .filter(all_tags__contains=',py3,'))
         elif filter_value == 'python3-only':
             script_list = (script_list
                            .filter(language='python')
-                           .exclude(tags__regex=r'(^|,)py2($|,)'))
+                           .exclude(all_tags__contains=',py2,'))
         else:
             script_list = script_list.filter(language=filter_value)
     elif filter_name == 'license':
@@ -230,7 +236,8 @@ def python3(request):
                       .count())
     scripts_ok = (Script.objects.filter(approved=True)
                   .filter(language='python')
-                  .filter(tags__regex=r'(^|,)py3($|,)')
+                  .alias(all_tags=ALL_TAGS)
+                  .filter(all_tags__contains=',py3,')
                   .count())
     scripts_remaining = python_scripts - scripts_ok
     status_list.append(
