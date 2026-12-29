@@ -63,9 +63,9 @@ urlpatterns = [
          name='home_info_id_title'),
     path('events/', view_events, name='home_events'),
     path('donate/', view_donate, name='donate'),
-    re_path(r'^donate/sort/(?P<sort_key>(date|type|top[0-9]+))/$',
+    re_path(r'^donate/sort/(?P<sort_key>(date|type|top[0-9]{1,4}))/$',
             view_donate, name='donate_sort'),
-    re_path(r'^donate/sort/(?P<sort_key>(date|type|top[0-9]+))/'
+    re_path(r'^donate/sort/(?P<sort_key>(date|type|top[0-9]{1,4}))/'
             r'view/(?P<view_key>[a-zA-Z0-9_]+)/$',
             view_donate),
     path('about/', include('weechat.about.urls')),
