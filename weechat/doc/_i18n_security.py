@@ -8,15 +8,7 @@ from django.utils.translation import gettext_noop
 def __i18n_doc_security():
     """Translations for doc/security."""
     # Translators: WSA-2026-41
-    gettext_noop("A WeeChat hashtable with string values can contain NULL values, and the conversion of such a hashtable to a PHP array did not check the values, which caused a NULL pointer dereference.
-<br>
-For example the info <code>irc_message_parse</code> returns a hashtable with a NULL value for each IRC tag without value (like <code>@+typing</code> or <code>@bot</code>): an IRC message with such a tag sent by the server or by another user (client tags are relayed by servers supporting the capability <code>message-tags</code>) makes WeeChat crash if a PHP script parses this message with <code>weechat_info_get_hashtable(\"irc_message_parse\", ...)</code>, for example in a modifier or a signal callback.
-<br>
-WeeChat crashes immediately, without saving the configuration.
-<br>
-Only users with a PHP script using such hashtables are affected.
-<br>
-With the fix, a NULL value is converted to PHP <code>null</code>; the conversion of a PHP array to a hashtable is also fixed to accept a <code>null</code> value and ignore items with an integer key or a value which is not a string.")
+    gettext_noop("A WeeChat hashtable with string values can contain NULL values, and the conversion of such a hashtable to a PHP array did not check the values, which caused a NULL pointer dereference.\n<br>\nFor example the info <code>irc_message_parse</code> returns a hashtable with a NULL value for each IRC tag without value (like <code>@+typing</code> or <code>@bot</code>): an IRC message with such a tag sent by the server or by another user (client tags are relayed by servers supporting the capability <code>message-tags</code>) makes WeeChat crash if a PHP script parses this message with <code>weechat_info_get_hashtable(\"irc_message_parse\", ...)</code>, for example in a modifier or a signal callback.\n<br>\nWeeChat crashes immediately, without saving the configuration.\n<br>\nOnly users with a PHP script using such hashtables are affected.\n<br>\nWith the fix, a NULL value is converted to PHP <code>null</code>; the conversion of a PHP array to a hashtable is also fixed to accept a <code>null</code> value and ignore items with an integer key or a value which is not a string.")
     # Translators: WSA-2025-6
     gettext_noop("A buffer overflow happens in base 32 encoding in evaluated expressions, where padding is made in the resulting string.")
     # Translators: WSA-2020-3
@@ -26,15 +18,7 @@ With the fix, a NULL value is converted to PHP <code>null</code>; the conversion
     # Translators: WSA-2004-1
     gettext_noop("A buffer overflows happens in build of strings in different places.")
     # Translators: WSA-2026-60
-    gettext_noop("A buffer with free content cannot be merged with other buffers, but the type of a merged buffer could be changed to free content (buffer property \"type\"): the buffer kept the lines of the merged buffers, which are formatted lines without position in a buffer with free content.
-<br>
-When the buffer was displayed, the position of these lines was used as an index in the array of window coordinates, which was written before its beginning, on each display of the buffer. This corrupts the memory and WeeChat could crash.
-<br>
-Since version 4.3.0, the type of a buffer can be changed by a remote relay (command <code>/remote</code>): if a remote buffer is merged with another buffer, a malicious remote relay could change its type to free content and trigger the issue.
-<br>
-The same issue happens locally with the command <code>/buffer set type free</code> on a merged buffer, or with scripts setting the type of a merged buffer.
-<br>
-With the fix, the buffer is unmerged before its type is changed to free content, and lines with no position are not displayed in a buffer with free content.")
+    gettext_noop("A buffer with free content cannot be merged with other buffers, but the type of a merged buffer could be changed to free content (buffer property \"type\"): the buffer kept the lines of the merged buffers, which are formatted lines without position in a buffer with free content.\n<br>\nWhen the buffer was displayed, the position of these lines was used as an index in the array of window coordinates, which was written before its beginning, on each display of the buffer. This corrupts the memory and WeeChat could crash.\n<br>\nSince version 4.3.0, the type of a buffer can be changed by a remote relay (command <code>/remote</code>): if a remote buffer is merged with another buffer, a malicious remote relay could change its type to free content and trigger the issue.\n<br>\nThe same issue happens locally with the command <code>/buffer set type free</code> on a merged buffer, or with scripts setting the type of a merged buffer.\n<br>\nWith the fix, the buffer is unmerged before its type is changed to free content, and lines with no position are not displayed in a buffer with free content.")
     # Translators: WSA-2026-63
     gettext_noop("A client of an \"irc\" relay can send messages to another IRC server than the one of the relay.")
     # Translators: WSA-2025-8
@@ -48,15 +32,7 @@ With the fix, the buffer is unmerged before its type is changed to free content,
     # Translators: WSA-2026-10
     gettext_noop("A malicious client could authenticate on the relay, with protocol \"api\" or \"weechat\", without giving the password configured in WeeChat.")
     # Translators: WSA-2026-63
-    gettext_noop("A relay with \"irc\" protocol can be bound to a single IRC server (for example <code>/relay add irc.libera 8000</code>): the clients connected to this relay must be able to send messages only to this server.
-<br>
-Messages received from the client are converted to IRC commands executed in WeeChat, like <code>/join</code>, <code>/notice</code>, <code>/query</code> and <code>/quote</code>. The start of the arguments was not checked, so it could be an option of the command.
-<br>
-With the option <code>-server</code> (for example as target of a PRIVMSG message), a client could join channels and send any IRC message on another server to which WeeChat is connected, with the nick of the user on this server. The messages received from the other server are not sent to the client.
-<br>
-The client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). Relays with \"irc\" protocol not bound to a server are not concerned, since the client can already choose any server.
-<br>
-With the fix, messages JOIN, NOTICE, PRIVMSG and unknown commands starting with an option are refused.")
+    gettext_noop("A relay with \"irc\" protocol can be bound to a single IRC server (for example <code>/relay add irc.libera 8000</code>): the clients connected to this relay must be able to send messages only to this server.\n<br>\nMessages received from the client are converted to IRC commands executed in WeeChat, like <code>/join</code>, <code>/notice</code>, <code>/query</code> and <code>/quote</code>. The start of the arguments was not checked, so it could be an option of the command.\n<br>\nWith the option <code>-server</code> (for example as target of a PRIVMSG message), a client could join channels and send any IRC message on another server to which WeeChat is connected, with the nick of the user on this server. The messages received from the other server are not sent to the client.\n<br>\nThe client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). Relays with \"irc\" protocol not bound to a server are not concerned, since the client can already choose any server.\n<br>\nWith the fix, messages JOIN, NOTICE, PRIVMSG and unknown commands starting with an option are refused.")
     # Translators: WSA-2026-12
     gettext_noop("A stack buffer overflow happens when building a JOIN command with a lot of channel and keys.")
     # Translators: WSA-2012-2, WSA-2006-1
@@ -246,26 +222,9 @@ With the fix, messages JOIN, NOTICE, PRIVMSG and unknown commands starting with 
     # Translators: WSA-2012-2
     gettext_noop("Improper input validation")
     # Translators: WSA-2026-59
-    gettext_noop("In the bar item \"buffer_nicklist\", when the color of a nick, the color of a nick prefix or the color of a group contains a dot, it is the name of an option: the value of this option was read as a color, without checking the type of the option and if it has a value.
-<br>
-With an option that is not a color (for example an integer or a string), its value was used as a color number, which was read out of bounds of the array of WeeChat colors, and the string read at this address was displayed; with a color option without value, a NULL pointer was dereferenced. In both cases, WeeChat could crash when displaying the nicklist.
-<br>
-Since version 4.3.0, the colors of nicks and groups are received unchanged from a remote relay (command <code>/remote</code>): a malicious remote relay could crash WeeChat as soon as a remote buffer is displayed with the nicklist bar (in the default layout), for example with the color name <code>weechat.history.max_buffer_lines_number</code>.
-<br>
-The same issue happens with the local configuration (for example with an option name in <code>irc.color.nick_prefixes</code>) or with scripts setting the colors of nicks.
-<br>
-With the fix, the option is used only if it is a color option with a value, otherwise no color is used.")
+    gettext_noop("In the bar item \"buffer_nicklist\", when the color of a nick, the color of a nick prefix or the color of a group contains a dot, it is the name of an option: the value of this option was read as a color, without checking the type of the option and if it has a value.\n<br>\nWith an option that is not a color (for example an integer or a string), its value was used as a color number, which was read out of bounds of the array of WeeChat colors, and the string read at this address was displayed; with a color option without value, a NULL pointer was dereferenced. In both cases, WeeChat could crash when displaying the nicklist.\n<br>\nSince version 4.3.0, the colors of nicks and groups are received unchanged from a remote relay (command <code>/remote</code>): a malicious remote relay could crash WeeChat as soon as a remote buffer is displayed with the nicklist bar (in the default layout), for example with the color name <code>weechat.history.max_buffer_lines_number</code>.\n<br>\nThe same issue happens with the local configuration (for example with an option name in <code>irc.color.nick_prefixes</code>) or with scripts setting the colors of nicks.\n<br>\nWith the fix, the option is used only if it is a color option with a value, otherwise no color is used.")
     # Translators: WSA-2026-55
-    gettext_noop("In the evaluation of conditions (triggers, bars, <code>${if:...}</code>, <code>/eval -c</code>, function <code>string_eval_expression</code> of the plugin API), when an operand starts with a sub-expression between parentheses followed by text, like <code>(${tg_message}) x</code> in the condition <code>(${tg_message}) x =- foo</code>, the value of the sub-expression was put back in the expression and evaluated a second time.
-<br>
-So a string like <code>${...}</code> in the value of a variable was replaced by the evaluated expression: with a trigger condition of this shape using a message received from IRC, any user able to send a message to WeeChat (private message or channel) could make WeeChat evaluate any expression, for example:
-<ul>
-  <li>test the value of a secured data (<code>${sec.data.xxx}</code>), an option or an environment variable, one character at a time, depending on whether the trigger runs its command or not</li>
-  <li>use a lot of memory and CPU (<code>${repeat:...}</code>), or crash WeeChat with an invalid pointer (<code>${hdata[0x...]...}</code>)</li>
-</ul>
-This happens only with a condition of this shape written by the user: the default triggers and bars are not affected, and conditions where a sub-expression between parentheses is a whole operand (like <code>${tg_displayed} &amp;&amp; (${tg_highlight} || ${tg_msg_pv})</code>) are not affected.
-<br>
-With the fix, the sub-expression is evaluated once, and only the variables in the text after the closing parenthesis are replaced.")
+    gettext_noop("In the evaluation of conditions (triggers, bars, <code>${if:...}</code>, <code>/eval -c</code>, function <code>string_eval_expression</code> of the plugin API), when an operand starts with a sub-expression between parentheses followed by text, like <code>(${tg_message}) x</code> in the condition <code>(${tg_message}) x =- foo</code>, the value of the sub-expression was put back in the expression and evaluated a second time.\n<br>\nSo a string like <code>${...}</code> in the value of a variable was replaced by the evaluated expression: with a trigger condition of this shape using a message received from IRC, any user able to send a message to WeeChat (private message or channel) could make WeeChat evaluate any expression, for example:\n<ul>\n  <li>test the value of a secured data (<code>${sec.data.xxx}</code>), an option or an environment variable, one character at a time, depending on whether the trigger runs its command or not</li>\n  <li>use a lot of memory and CPU (<code>${repeat:...}</code>), or crash WeeChat with an invalid pointer (<code>${hdata[0x...]...}</code>)</li>\n</ul>\nThis happens only with a condition of this shape written by the user: the default triggers and bars are not affected, and conditions where a sub-expression between parentheses is a whole operand (like <code>${tg_displayed} &amp;&amp; (${tg_highlight} || ${tg_msg_pv})</code>) are not affected.\n<br>\nWith the fix, the sub-expression is evaluated once, and only the variables in the text after the closing parenthesis are replaced.")
     # Translators: WSA-2026-65
     gettext_noop("Inclusion of Functionality from Untrusted Control Sphere")
     # Translators: WSA-2026-30
@@ -335,25 +294,9 @@ With the fix, the sub-expression is evaluated once, and only the variables in th
     # Translators: WSA-2026-2
     gettext_noop("Observable Timing Discrepancy")
     # Translators: WSA-2026-38
-    gettext_noop("On a relay with the <code>irc</code> protocol not bound to a server (for example <code>/relay add irc 8000</code>), the client chooses the IRC server in the command <code>PASS server:password</code>.
-<br>
-The server name was checked with a function accepting a mask, so a mask like <code>*</code> was accepted as long as it matched a connected server, then used to build the masks of signals hooked for the client in a buffer of 128 bytes. With a long mask, only the wildcards were kept, and the client received all WeeChat signals, whose data is not always a string.
-<br>
-An authenticated client (knowing the relay password, or any client if the option <code>relay.network.allow_empty_password</code> is enabled) can crash WeeChat (NULL pointer dereference or use after free), and receive raw memory contents of WeeChat (including memory addresses). With a short mask like <code>*</code>, the client also receives the IRC messages of other servers.
-<br>
-Relays bound to a server (for example <code>/relay add irc.libera 8000</code>) are not affected.
-<br>
-With the fix, the server name must be exactly the name of an existing server, otherwise an error is sent to the client and the client is disconnected.")
+    gettext_noop("On a relay with the <code>irc</code> protocol not bound to a server (for example <code>/relay add irc 8000</code>), the client chooses the IRC server in the command <code>PASS server:password</code>.\n<br>\nThe server name was checked with a function accepting a mask, so a mask like <code>*</code> was accepted as long as it matched a connected server, then used to build the masks of signals hooked for the client in a buffer of 128 bytes. With a long mask, only the wildcards were kept, and the client received all WeeChat signals, whose data is not always a string.\n<br>\nAn authenticated client (knowing the relay password, or any client if the option <code>relay.network.allow_empty_password</code> is enabled) can crash WeeChat (NULL pointer dereference or use after free), and receive raw memory contents of WeeChat (including memory addresses). With a short mask like <code>*</code>, the client also receives the IRC messages of other servers.\n<br>\nRelays bound to a server (for example <code>/relay add irc.libera 8000</code>) are not affected.\n<br>\nWith the fix, the server name must be exactly the name of an existing server, otherwise an error is sent to the client and the client is disconnected.")
     # Translators: WSA-2026-39
-    gettext_noop("On a relay with the <code>weechat</code> protocol, the client can send the command <code>hdata</code> with a path starting with a pointer, for example <code>hdata buffer:0x1234abcd number,full_name</code>.
-<br>
-The pointer was checked only in the lists of the hdata with flag \"check_pointers\", and any pointer was considered valid when the hdata has no such list (for example <code>line_data</code>, <code>nick</code>, <code>irc_channel</code> or <code>key</code>), so WeeChat read data at any address received from the client.
-<br>
-An authenticated client (knowing the relay password, or any client if the option <code>relay.network.allow_empty_password</code> is enabled) can crash WeeChat with an invalid address, or read the memory of WeeChat at a chosen address, which can contain secrets (passwords, secured data, IRC credentials).
-<br>
-With the default value of option <code>relay.network.commands</code> (<code>*,!quit</code>), an authenticated client can already execute WeeChat commands; the memory disclosure matters mostly when this option restricts the commands allowed, which does not prevent this issue.
-<br>
-With the fix, a pointer received from the client must be found in one of the lists of the hdata, otherwise an empty hdata is returned; a pointer to a hdata without list is always refused. Paths starting with a list or a buffer, used by the known relay clients, are not affected.")
+    gettext_noop("On a relay with the <code>weechat</code> protocol, the client can send the command <code>hdata</code> with a path starting with a pointer, for example <code>hdata buffer:0x1234abcd number,full_name</code>.\n<br>\nThe pointer was checked only in the lists of the hdata with flag \"check_pointers\", and any pointer was considered valid when the hdata has no such list (for example <code>line_data</code>, <code>nick</code>, <code>irc_channel</code> or <code>key</code>), so WeeChat read data at any address received from the client.\n<br>\nAn authenticated client (knowing the relay password, or any client if the option <code>relay.network.allow_empty_password</code> is enabled) can crash WeeChat with an invalid address, or read the memory of WeeChat at a chosen address, which can contain secrets (passwords, secured data, IRC credentials).\n<br>\nWith the default value of option <code>relay.network.commands</code> (<code>*,!quit</code>), an authenticated client can already execute WeeChat commands; the memory disclosure matters mostly when this option restricts the commands allowed, which does not prevent this issue.\n<br>\nWith the fix, a pointer received from the client must be found in one of the lists of the hdata, otherwise an empty hdata is returned; a pointer to a hdata without list is always refused. Paths starting with a list or a buffer, used by the known relay clients, are not affected.")
     # Translators: WSA-2026-47
     gettext_noop("Operation on a Resource after Expiration or Release")
     # Translators: WSA-2026-58, WSA-2026-59
@@ -409,87 +352,21 @@ With the fix, a pointer received from the client must be found in one of the lis
     # Translators: WSA-2026-33
     gettext_noop("The IRC plugin removes WeeChat color codes from messages received from the server, before parsing them.\n<br>\nWhen a WeeChat color code is incomplete, the chars that follow it are removed too, even if they are not part of the color code.\n<br>\nWith the capability <code>message-tags</code> (enabled by default), any user can send a message with a client tag ending with such a code.\n<br>\nIf the server relays this tag, the space and colon before the sender are removed: the message is displayed as if it was sent by the server, which can be used for phishing.\n<br>\nWith the fix, only the valid part of a WeeChat color code is removed, and the next chars are kept.")
     # Translators: WSA-2026-40
-    gettext_noop("The arguments and return value of the callbacks of Guile scripts were converted outside the catch of the Guile function call, so an error in the conversion of a string was not caught and Guile exited the process.
-<br>
-WeeChat accepts UTF-8 chars up to U+1FFFFF, while Guile accepts chars up to U+10FFFF only: a string containing a char above U+10FFFF (for example the bytes <code>F4 90 80 80</code>) received in an IRC message (channel or private message) can make WeeChat exit when it reaches a callback of a Guile script, for example a modifier like <code>irc_in2_privmsg</code> or <code>weechat_print</code> returning the received string.
-<br>
-If a script sets the port conversion strategy to <code>'error</code>, any callback receiving a string is affected, and also strings with invalid UTF-8.
-<br>
-WeeChat exits immediately, without saving the configuration.
-<br>
-Only users with a Guile script loaded are affected.
-<br>
-With the fix, the conversion of arguments and return value is done inside the catch: the error is displayed and the callback returns no value (for example a modifier keeps the string unchanged).")
+    gettext_noop("The arguments and return value of the callbacks of Guile scripts were converted outside the catch of the Guile function call, so an error in the conversion of a string was not caught and Guile exited the process.\n<br>\nWeeChat accepts UTF-8 chars up to U+1FFFFF, while Guile accepts chars up to U+10FFFF only: a string containing a char above U+10FFFF (for example the bytes <code>F4 90 80 80</code>) received in an IRC message (channel or private message) can make WeeChat exit when it reaches a callback of a Guile script, for example a modifier like <code>irc_in2_privmsg</code> or <code>weechat_print</code> returning the received string.\n<br>\nIf a script sets the port conversion strategy to <code>'error</code>, any callback receiving a string is affected, and also strings with invalid UTF-8.\n<br>\nWeeChat exits immediately, without saving the configuration.\n<br>\nOnly users with a Guile script loaded are affected.\n<br>\nWith the fix, the conversion of arguments and return value is done inside the catch: the error is displayed and the callback returns no value (for example a modifier keeps the string unchanged).")
     # Translators: WSA-2026-57
-    gettext_noop("The configuration files were read line by line with a fixed buffer of 16384 bytes, without checking if the whole line was read: a line longer than 16382 bytes was cut, and its end was parsed as a new line of the configuration file.
-<br>
-There is no limit on the length of the values written in configuration files, so a long value was silently truncated on the next read, and its end could set any option of the file, create a section or set options to null; the lines after an injected section header were then read in this section, and these options were lost on the next save.
-<br>
-Since version 3.5, when the option <code>irc.server.xxx.autojoin_dynamic</code> is enabled (it is disabled by default), the channels joined and left are saved in the option <code>irc.server.xxx.autojoin</code>; when the IRC server forwards a channel of this option to another one (numeric 470), the channel is renamed in the option with the name chosen by the server, which can be very long.
-<br>
-A malicious IRC server, or a man-in-the-middle on a connection without TLS, could then make WeeChat save a line longer than 16 KB in file <code>irc.conf</code>, with any option at the cut position, for example <code>irc.server.xxx.command</code> with a command executed on each connection to the server (like <code>/exec</code>); the options were injected on the next read of the file (restart of WeeChat or command <code>/reload</code>).
-<br>
-Long values set by the user or by scripts were affected as well (values truncated and lines injected).
-<br>
-With the fix, the whole line is read, whatever its length.")
+    gettext_noop("The configuration files were read line by line with a fixed buffer of 16384 bytes, without checking if the whole line was read: a line longer than 16382 bytes was cut, and its end was parsed as a new line of the configuration file.\n<br>\nThere is no limit on the length of the values written in configuration files, so a long value was silently truncated on the next read, and its end could set any option of the file, create a section or set options to null; the lines after an injected section header were then read in this section, and these options were lost on the next save.\n<br>\nSince version 3.5, when the option <code>irc.server.xxx.autojoin_dynamic</code> is enabled (it is disabled by default), the channels joined and left are saved in the option <code>irc.server.xxx.autojoin</code>; when the IRC server forwards a channel of this option to another one (numeric 470), the channel is renamed in the option with the name chosen by the server, which can be very long.\n<br>\nA malicious IRC server, or a man-in-the-middle on a connection without TLS, could then make WeeChat save a line longer than 16 KB in file <code>irc.conf</code>, with any option at the cut position, for example <code>irc.server.xxx.command</code> with a command executed on each connection to the server (like <code>/exec</code>); the options were injected on the next read of the file (restart of WeeChat or command <code>/reload</code>).\n<br>\nLong values set by the user or by scripts were affected as well (values truncated and lines injected).\n<br>\nWith the fix, the whole line is read, whatever its length.")
     # Translators: WSA-2026-58
-    gettext_noop("The content of a bar with horizontal filling is built by concatenating the values of its items, separated by internal markers (\"start item\" and \"start line item\"), without removing these markers from the item values.
-<br>
-When an item value contained these markers (for example the buffer title, the input prompt or the input line), the index of the current item was incremented past the number of items when the bar was drawn: an integer was read out of bounds of an array on each display of the bar, and invalid item indexes were stored in the coordinates of the bar.
-<br>
-On a mouse event or in cursor mode on this bar, these invalid indexes were used to read the name and the buffer of the bar item, which could read a pointer out of bounds and crash WeeChat.
-<br>
-These markers can be received from a remote relay (WeeChat ≥ 4.3.0, command <code>/remote</code>), in the buffer title, the modes or the input, or from scripts displaying text received from the network in a bar item or a buffer title; IRC is not affected because WeeChat color codes are removed from messages received from IRC servers.
-<br>
-With the fix, the item index is kept in the range of bar items when the bar is drawn, the indexes are checked on focus, and these markers are removed from the values of bar items.")
+    gettext_noop("The content of a bar with horizontal filling is built by concatenating the values of its items, separated by internal markers (\"start item\" and \"start line item\"), without removing these markers from the item values.\n<br>\nWhen an item value contained these markers (for example the buffer title, the input prompt or the input line), the index of the current item was incremented past the number of items when the bar was drawn: an integer was read out of bounds of an array on each display of the bar, and invalid item indexes were stored in the coordinates of the bar.\n<br>\nOn a mouse event or in cursor mode on this bar, these invalid indexes were used to read the name and the buffer of the bar item, which could read a pointer out of bounds and crash WeeChat.\n<br>\nThese markers can be received from a remote relay (WeeChat ≥ 4.3.0, command <code>/remote</code>), in the buffer title, the modes or the input, or from scripts displaying text received from the network in a bar item or a buffer title; IRC is not affected because WeeChat color codes are removed from messages received from IRC servers.\n<br>\nWith the fix, the item index is kept in the range of bar items when the bar is drawn, the indexes are checked on focus, and these markers are removed from the values of bar items.")
     # Translators: WSA-2026-54
-    gettext_noop("The keys of hashtables with string keys, and the strings shared in memory by WeeChat (like the tags of lines displayed in buffers), were hashed with a variant of the djb2 hash function, with no random seed and a poor mixing of bits: many different strings have exactly the same hash, the same in every WeeChat, so they are all stored in the same bucket of the hashtable whatever its size.
-<br>
-With n such strings, each search or add of a string has to compare it with the n strings of the bucket, and each resize of the hashtable has a cost in n²: as WeeChat is single-threaded, it is frozen during this time.
-<br>
-With the IRC capability <code>message-tags</code> (enabled by default), each tag of a message received is stored in the tags of the line displayed (<em>WeeChat ≥ 3.5.0</em>): any user able to send messages to WeeChat (private message or channel), on a server forwarding client-only tags (starting with <code>+</code>), or the IRC server itself, can send hundreds of messages with such tags; the strings remain in memory as long as the lines are kept in buffers, and with about 130,000 strings WeeChat can be frozen for several minutes.
-<br>
-With a relay of type <code>api</code> (<em>WeeChat ≥ 4.3.0</em>), the parameters and headers of HTTP requests are stored in hashtables before authentication: a client able to connect to the relay port can make each request about 20 times slower to handle.
-<br>
-There is no memory corruption and no leak of data, the impact is only a high CPU usage.
-<br>
-With the fix, string keys are hashed with SipHash-2-4, using a 128-bit key generated randomly when WeeChat starts: without this key, it is not possible to compute strings having the same hash.")
+    gettext_noop("The keys of hashtables with string keys, and the strings shared in memory by WeeChat (like the tags of lines displayed in buffers), were hashed with a variant of the djb2 hash function, with no random seed and a poor mixing of bits: many different strings have exactly the same hash, the same in every WeeChat, so they are all stored in the same bucket of the hashtable whatever its size.\n<br>\nWith n such strings, each search or add of a string has to compare it with the n strings of the bucket, and each resize of the hashtable has a cost in n²: as WeeChat is single-threaded, it is frozen during this time.\n<br>\nWith the IRC capability <code>message-tags</code> (enabled by default), each tag of a message received is stored in the tags of the line displayed (<em>WeeChat ≥ 3.5.0</em>): any user able to send messages to WeeChat (private message or channel), on a server forwarding client-only tags (starting with <code>+</code>), or the IRC server itself, can send hundreds of messages with such tags; the strings remain in memory as long as the lines are kept in buffers, and with about 130,000 strings WeeChat can be frozen for several minutes.\n<br>\nWith a relay of type <code>api</code> (<em>WeeChat ≥ 4.3.0</em>), the parameters and headers of HTTP requests are stored in hashtables before authentication: a client able to connect to the relay port can make each request about 20 times slower to handle.\n<br>\nThere is no memory corruption and no leak of data, the impact is only a high CPU usage.\n<br>\nWith the fix, string keys are hashed with SipHash-2-4, using a 128-bit key generated randomly when WeeChat starts: without this key, it is not possible to compute strings having the same hash.")
     # Translators: WSA-2026-9
     gettext_noop("The messages received on \"handshake\" endpoint, which does not require authentication, are not freed if the content is not a JSON object (for example an array or any other JSON type).\n<br>\nA malicious client can send large arrays and cause memory exhaustion. The WeeChat process can be killed by the OOM killer.")
     # Translators: WSA-2026-56
-    gettext_noop("The name of a log file is built with the mask (option <code>logger.file.mask</code> or options <code>logger.mask.*</code>), in which buffer local variables like <code>$server</code>, <code>$channel</code> or <code>$name</code> are replaced by their values; some of these values are received from the IRC server (channel names, nicks in private buffers).
-<br>
-The directory separators in these values are replaced by the replacement char (option <code>logger.file.replacement_char</code>), but a value could still change the directory of the log file in these cases:
-<ul>
-  <li>a directory level of the mask which is only a local variable, like <code>$channel</code> in the mask <code>irc/$server/$channel/%Y-%m.weechatlog</code>, became <code>..</code> or <code>.</code> when the value was <code>..</code> or <code>.</code>, so the log file was written in the parent directory</li>
-  <li>since version 3.8, the conversion of the file name to lower case (option <code>logger.file.name_lower_case</code>, enabled by default) was done on the whole path, after the replacement of directory separators; this conversion turns some invalid UTF-8 sequences (overlong encodings) into <code>.</code> or <code>/</code>, so a value could add directory levels like <code>../../</code>, with the default mask too</li>
-  <li>when the replacement char contained a directory separator, it was used anyway, so a value could add a directory level</li>
-</ul>
-A malicious IRC server, or a user with a crafted nick or channel name when the server allows it, could then make WeeChat create directories and write log files (with an extension like <code>.weechatlog</code> coming from the mask) outside of the logs directory, anywhere the user can write.
-<br>
-The invalid UTF-8 sequences are received as-is only when the charset plugin is not loaded or when the server has enabled the capability <code>UTF8ONLY</code>; otherwise they are converted by the charset plugin and are harmless.
-<br>
-With the fix, each directory level of the mask is converted to lower case before the checks, the directory separators in values of local variables are replaced by <code>_</code> if the replacement char contains a directory separator, and a level which becomes <code>.</code>, <code>..</code> or empty after the expansion of local variables is replaced.")
+    gettext_noop("The name of a log file is built with the mask (option <code>logger.file.mask</code> or options <code>logger.mask.*</code>), in which buffer local variables like <code>$server</code>, <code>$channel</code> or <code>$name</code> are replaced by their values; some of these values are received from the IRC server (channel names, nicks in private buffers).\n<br>\nThe directory separators in these values are replaced by the replacement char (option <code>logger.file.replacement_char</code>), but a value could still change the directory of the log file in these cases:\n<ul>\n  <li>a directory level of the mask which is only a local variable, like <code>$channel</code> in the mask <code>irc/$server/$channel/%Y-%m.weechatlog</code>, became <code>..</code> or <code>.</code> when the value was <code>..</code> or <code>.</code>, so the log file was written in the parent directory</li>\n  <li>since version 3.8, the conversion of the file name to lower case (option <code>logger.file.name_lower_case</code>, enabled by default) was done on the whole path, after the replacement of directory separators; this conversion turns some invalid UTF-8 sequences (overlong encodings) into <code>.</code> or <code>/</code>, so a value could add directory levels like <code>../../</code>, with the default mask too</li>\n  <li>when the replacement char contained a directory separator, it was used anyway, so a value could add a directory level</li>\n</ul>\nA malicious IRC server, or a user with a crafted nick or channel name when the server allows it, could then make WeeChat create directories and write log files (with an extension like <code>.weechatlog</code> coming from the mask) outside of the logs directory, anywhere the user can write.\n<br>\nThe invalid UTF-8 sequences are received as-is only when the charset plugin is not loaded or when the server has enabled the capability <code>UTF8ONLY</code>; otherwise they are converted by the charset plugin and are harmless.\n<br>\nWith the fix, each directory level of the mask is converted to lower case before the checks, the directory separators in values of local variables are replaced by <code>_</code> if the replacement char contains a directory separator, and a level which becomes <code>.</code>, <code>..</code> or empty after the expansion of local variables is replaced.")
     # Translators: WSA-2026-53
-    gettext_noop("The names of scripts in the scripts repository file (option <code>script.scripts.url</code>) were checked only for path separators, but they are also used in lists of scripts separated by commas sent to the scripting plugins, in actions separated by spaces, and in command line options.
-<br>
-A repository entry with a name like <code>go.lua,x</code> made WeeChat unload and delete the script <code>go.lua</code> of the user (and its autoload link) when this entry was installed, followed by a use of freed memory; with a name like <code>important.txt,x</code>, a file in the WeeChat data directory was deleted. A name starting with \"-\" was read as an option, so that changing the autoload of this script changed the autoload of another script of the user.
-<br>
-This can be triggered only by the server of the scripts repository (or by an attacker able to change the data on the network, if the URL of the repository does not use HTTPS), if the download of scripts is enabled (option <code>script.scripts.download_enabled</code>, off by default), and when the user installs, removes or changes the autoload of such a script.
-<br>
-With the fix, script names containing a comma, a space or a control char, or starting with \"-\" are ignored when the repository file is read.")
+    gettext_noop("The names of scripts in the scripts repository file (option <code>script.scripts.url</code>) were checked only for path separators, but they are also used in lists of scripts separated by commas sent to the scripting plugins, in actions separated by spaces, and in command line options.\n<br>\nA repository entry with a name like <code>go.lua,x</code> made WeeChat unload and delete the script <code>go.lua</code> of the user (and its autoload link) when this entry was installed, followed by a use of freed memory; with a name like <code>important.txt,x</code>, a file in the WeeChat data directory was deleted. A name starting with \"-\" was read as an option, so that changing the autoload of this script changed the autoload of another script of the user.\n<br>\nThis can be triggered only by the server of the scripts repository (or by an attacker able to change the data on the network, if the URL of the repository does not use HTTPS), if the download of scripts is enabled (option <code>script.scripts.download_enabled</code>, off by default), and when the user installs, removes or changes the autoload of such a script.\n<br>\nWith the fix, script names containing a comma, a space or a control char, or starting with \"-\" are ignored when the repository file is read.")
     # Translators: WSA-2026-66
-    gettext_noop("The option <code>relay.network.commands</code> (<code>relay.weechat.commands</code> before version 4.3.0) restricts the commands that a relay client can execute.
-<br>
-With the \"weechat\" protocol, a client can also request any info with the command \"info\". Each scripting plugin adds an info executing the source code received as argument: \"python_eval\", \"perl_eval\", \"ruby_eval\", \"lua_eval\", etc. These infos were not restricted.
-<br>
-If at least one scripting plugin is loaded, a client could then execute any code with the rights of the user running WeeChat, and receive its output, even if the only command allowed is for example <code>/msg</code>.
-<br>
-The client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). With the default value of the option <code>relay.network.commands</code> (<code>*,!quit</code>), the client is already allowed to run such commands, so only users who restricted the commands are concerned.
-<br>
-The \"api\" protocol is not concerned.
-<br>
-With the fix, the infos with a name ending with \"_eval\" are refused.")
+    gettext_noop("The option <code>relay.network.commands</code> (<code>relay.weechat.commands</code> before version 4.3.0) restricts the commands that a relay client can execute.\n<br>\nWith the \"weechat\" protocol, a client can also request any info with the command \"info\". Each scripting plugin adds an info executing the source code received as argument: \"python_eval\", \"perl_eval\", \"ruby_eval\", \"lua_eval\", etc. These infos were not restricted.\n<br>\nIf at least one scripting plugin is loaded, a client could then execute any code with the rights of the user running WeeChat, and receive its output, even if the only command allowed is for example <code>/msg</code>.\n<br>\nThe client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). With the default value of the option <code>relay.network.commands</code> (<code>*,!quit</code>), the client is already allowed to run such commands, so only users who restricted the commands are concerned.\n<br>\nThe \"api\" protocol is not concerned.\n<br>\nWith the fix, the infos with a name ending with \"_eval\" are refused.")
     # Translators: WSA-2026-67
     gettext_noop("The option <code>relay.network.commands</code> (<code>relay.weechat.commands</code> before version 4.3.0) restricts the commands that a relay client can execute.\n<br>\nThis restriction was checked only when the data received from the client is a command, and not when it is text sent to a buffer. In a buffer displaying the output of a command (for example opened with <code>/exec -n</code>), the text received is executed as a system command.\n<br>\nIf such a buffer is opened, a client of a relay with \"api\" or \"weechat\" protocol could then execute any system command with the rights of the user running WeeChat, even if the command <code>/exec</code> is not allowed.\n<br>\nThe client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). With the default value of the option <code>relay.network.commands</code> (<code>*,!quit</code>), the client is already allowed to run such commands, so only users who restricted the commands are concerned.\n<br>\nWith the fix, the restriction also applies to the commands executed by a buffer when it receives text, and the text sent to an exec buffer is executed with the command <code>/exec</code>.")
     # Translators: WSA-2026-30
@@ -507,222 +384,67 @@ With the fix, the infos with a name ending with \"_eval\" are refused.")
     # Translators: WSA-2026-19
     gettext_noop("The relay plugin fails to reject invalid websocket frames.\n<br>\nA malicious client sending invalid websocket frames can lead to memory exhaustion and the WeeChat process can be killed by the OOM killer.")
     # Translators: WSA-2026-37
-    gettext_noop("The relay plugin keeps the data of an incomplete websocket frame received from a client connected with a websocket, or from a remote relay (command <code>/remote</code>), until the whole frame is received. Since versions 4.9.2 and 4.10.0, a frame is limited to 8 MB.
-<br>
-Each time data was received, the whole partial frame was copied twice (concatenated with the new data, then saved again if the frame was still incomplete).
-<br>
-As WeeChat receives at most 4 KB at a time, a client sending a frame of 8 MB in many small parts forces WeeChat to copy up to 8 MB thousands of times, which blocks WeeChat for seconds, and each new part of an incomplete frame costs copies of up to 8 MB, until the client is disconnected (option <code>relay.network.auth_timeout</code>, 60 seconds by default).
-<br>
-Any remote user able to connect to the relay port, without knowing the relay password, can freeze WeeChat and cause high CPU usage, by sending such data repeatedly, on several connections at the same time (option <code>relay.network.max_clients</code>, 5 by default).
-<br>
-Likewise, a malicious or compromised remote relay, or an attacker on a connection without TLS, can freeze the connected WeeChat clients.
-<br>
-With the fix, the new data is added to the partial frame without copying it, and the allocated size is doubled when needed, so that the frame is copied only a few times.")
+    gettext_noop("The relay plugin keeps the data of an incomplete websocket frame received from a client connected with a websocket, or from a remote relay (command <code>/remote</code>), until the whole frame is received. Since versions 4.9.2 and 4.10.0, a frame is limited to 8 MB.\n<br>\nEach time data was received, the whole partial frame was copied twice (concatenated with the new data, then saved again if the frame was still incomplete).\n<br>\nAs WeeChat receives at most 4 KB at a time, a client sending a frame of 8 MB in many small parts forces WeeChat to copy up to 8 MB thousands of times, which blocks WeeChat for seconds, and each new part of an incomplete frame costs copies of up to 8 MB, until the client is disconnected (option <code>relay.network.auth_timeout</code>, 60 seconds by default).\n<br>\nAny remote user able to connect to the relay port, without knowing the relay password, can freeze WeeChat and cause high CPU usage, by sending such data repeatedly, on several connections at the same time (option <code>relay.network.max_clients</code>, 5 by default).\n<br>\nLikewise, a malicious or compromised remote relay, or an attacker on a connection without TLS, can freeze the connected WeeChat clients.\n<br>\nWith the fix, the new data is added to the partial frame without copying it, and the allocated size is doubled when needed, so that the frame is copied only a few times.")
     # Translators: WSA-2026-36
-    gettext_noop("The relay plugin keeps the data received from a client until the end of line in a partial message: with the <code>irc</code> and <code>weechat</code> protocols (text lines), and while reading an HTTP request (websocket handshake and <code>api</code> protocol). This partial message is limited to 8 MB since version 4.10.0 for HTTP requests and since version 4.10.1 for text lines.
-<br>
-Each time data was received, the whole partial message was scanned again (to compute its length, add the new data and search the end of line), even once the limit of 8 MB was reached and the new data ignored. While reading an HTTP request, the rest of the data was also copied after each line of method and headers.
-<br>
-As WeeChat receives at most 4 KB at a time, a client sending a long line in many small parts forces WeeChat to scan up to 8 MB thousands of times, which blocks WeeChat for seconds, then each new part costs a full scan of 8 MB, until the client is disconnected (option <code>relay.network.auth_timeout</code>, 60 seconds by default).
-<br>
-Any remote user able to connect to the relay port, without knowing the relay password, can freeze WeeChat and cause high CPU usage, by sending such data repeatedly, on several connections at the same time (option <code>relay.network.max_clients</code>, 5 by default).
-<br>
-With the fix, the length of the partial message is stored, only the new data is scanned, and the lines of an HTTP request are parsed without copying the rest of the data.")
+    gettext_noop("The relay plugin keeps the data received from a client until the end of line in a partial message: with the <code>irc</code> and <code>weechat</code> protocols (text lines), and while reading an HTTP request (websocket handshake and <code>api</code> protocol). This partial message is limited to 8 MB since version 4.10.0 for HTTP requests and since version 4.10.1 for text lines.\n<br>\nEach time data was received, the whole partial message was scanned again (to compute its length, add the new data and search the end of line), even once the limit of 8 MB was reached and the new data ignored. While reading an HTTP request, the rest of the data was also copied after each line of method and headers.\n<br>\nAs WeeChat receives at most 4 KB at a time, a client sending a long line in many small parts forces WeeChat to scan up to 8 MB thousands of times, which blocks WeeChat for seconds, then each new part costs a full scan of 8 MB, until the client is disconnected (option <code>relay.network.auth_timeout</code>, 60 seconds by default).\n<br>\nAny remote user able to connect to the relay port, without knowing the relay password, can freeze WeeChat and cause high CPU usage, by sending such data repeatedly, on several connections at the same time (option <code>relay.network.max_clients</code>, 5 by default).\n<br>\nWith the fix, the length of the partial message is stored, only the new data is scanned, and the lines of an HTTP request are parsed without copying the rest of the data.")
     # Translators: WSA-2026-51, WSA-2026-52
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Remove the relays if they are not used, see: <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Remove the relays if they are not used, see: <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-50
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Remove the relays with \"api\" protocol if they are not used, see: <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Remove the relays with \"api\" protocol if they are not used, see: <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-55
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Check the conditions of triggers, bars and custom bar items (<code>/fset conditions</code>): in a condition, do not start an operand with a sub-expression between parentheses followed by text, for example use <code>${tg_message} x</code> instead of <code>(${tg_message}) x</code></li>
-  <li>Disable or delete the triggers using such a condition, see: <code>/help trigger</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Check the conditions of triggers, bars and custom bar items (<code>/fset conditions</code>): in a condition, do not start an operand with a sub-expression between parentheses followed by text, for example use <code>${tg_message} x</code> instead of <code>(${tg_message}) x</code></li>\n  <li>Disable or delete the triggers using such a condition, see: <code>/help trigger</code></li>\n</ul>")
     # Translators: WSA-2026-58
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>
-  <li>Disable the mouse (<code>/mouse disable</code>) and do not use the cursor mode (command <code>/cursor</code>) on bars displaying text received from the network, to prevent a crash on focus</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>\n  <li>Disable the mouse (<code>/mouse disable</code>) and do not use the cursor mode (command <code>/cursor</code>) on bars displaying text received from the network, to prevent a crash on focus</li>\n</ul>")
     # Translators: WSA-2026-65
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>
-  <li>Do not enable local execution of commands in remote buffers (command <code>/remote togglecmd</code>)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>\n  <li>Do not enable local execution of commands in remote buffers (command <code>/remote togglecmd</code>)</li>\n</ul>")
     # Translators: WSA-2026-60
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>
-  <li>Do not merge buffers of remote relays with other buffers</li>
-  <li>Do not change the type of a merged buffer to free content (command <code>/buffer set type free</code> or scripts)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>\n  <li>Do not merge buffers of remote relays with other buffers</li>\n  <li>Do not change the type of a merged buffer to free content (command <code>/buffer set type free</code> or scripts)</li>\n</ul>")
     # Translators: WSA-2026-64
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>
-  <li>Do not use completion in buffers of remote relays</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>\n  <li>Do not use completion in buffers of remote relays</li>\n</ul>")
     # Translators: WSA-2026-59
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>
-  <li>Hide the nicklist bar when displaying remote buffers: <code>/bar hide nicklist</code></li>
-  <li>Do not use option names that are not colors in the colors of nicks and nick prefixes (for example option <code>irc.color.nick_prefixes</code>)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays (command <code>/remote</code>)</li>\n  <li>Hide the nicklist bar when displaying remote buffers: <code>/bar hide nicklist</code></li>\n  <li>Do not use option names that are not colors in the colors of nicks and nick prefixes (for example option <code>irc.color.nick_prefixes</code>)</li>\n</ul>")
     # Translators: WSA-2026-49
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Connect only to trusted remote relays, see: <code>/help remote</code></li>
-  <li>Use a secure connection (URL starting with \"https://\") with verification of the certificate, see: <code>/help relay.remote.xxx.url</code> and <code>/help relay.remote.xxx.tls_verify</code></li>
-  <li>Remove the remote relays if they are not used, see: <code>/help remote</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Connect only to trusted remote relays, see: <code>/help remote</code></li>\n  <li>Use a secure connection (URL starting with \"https://\") with verification of the certificate, see: <code>/help relay.remote.xxx.url</code> and <code>/help relay.remote.xxx.tls_verify</code></li>\n  <li>Remove the remote relays if they are not used, see: <code>/help remote</code></li>\n</ul>")
     # Translators: WSA-2026-54
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Disable the IRC capability <code>message-tags</code> on servers, for example: <code>/set irc.server_default.capabilities \"*,!message-tags\"</code> (then reconnect to the servers), see: <code>/help irc.server_default.capabilities</code></li>
-  <li>Restrict the access to the relay ports, see: <code>/help relay.network.allowed_ips</code> and <code>/help relay.network.bind_address</code></li>
-  <li>Clear the buffers if WeeChat becomes slow after messages with many tags have been received, see: <code>/help buffer</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Disable the IRC capability <code>message-tags</code> on servers, for example: <code>/set irc.server_default.capabilities \"*,!message-tags\"</code> (then reconnect to the servers), see: <code>/help irc.server_default.capabilities</code></li>\n  <li>Restrict the access to the relay ports, see: <code>/help relay.network.allowed_ips</code> and <code>/help relay.network.bind_address</code></li>\n  <li>Clear the buffers if WeeChat becomes slow after messages with many tags have been received, see: <code>/help buffer</code></li>\n</ul>")
     # Translators: WSA-2026-56
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Disable the conversion of log file names to lower case: <code>/set logger.file.name_lower_case off</code></li>
-  <li>Make sure the replacement char does not contain a directory separator, for example: <code>/set logger.file.replacement_char \"_\"</code></li>
-  <li>In the masks (<code>/fset logger.*mask*</code>), do not use a local variable alone as a directory level, for example use <code>irc/$server/chan_$channel/%Y-%m.weechatlog</code> instead of <code>irc/$server/$channel/%Y-%m.weechatlog</code></li>
-  <li>Keep the charset plugin loaded</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Disable the conversion of log file names to lower case: <code>/set logger.file.name_lower_case off</code></li>\n  <li>Make sure the replacement char does not contain a directory separator, for example: <code>/set logger.file.replacement_char \"_\"</code></li>\n  <li>In the masks (<code>/fset logger.*mask*</code>), do not use a local variable alone as a directory level, for example use <code>irc/$server/chan_$channel/%Y-%m.weechatlog</code> instead of <code>irc/$server/$channel/%Y-%m.weechatlog</code></li>\n  <li>Keep the charset plugin loaded</li>\n</ul>")
     # Translators: WSA-2026-42
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Do not accept files sent with DCC by unknown users, and do not accept them automatically, see: <code>/help xfer.file.auto_accept_files</code> and <code>/help xfer.file.auto_accept_nicks</code></li>
-  <li>Disable the automatic resume of files: <code>/set xfer.file.auto_resume off</code></li>
-  <li>Unload the Xfer plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Do not accept files sent with DCC by unknown users, and do not accept them automatically, see: <code>/help xfer.file.auto_accept_files</code> and <code>/help xfer.file.auto_accept_nicks</code></li>\n  <li>Disable the automatic resume of files: <code>/set xfer.file.auto_resume off</code></li>\n  <li>Unload the Xfer plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>\n</ul>")
     # Translators: WSA-2026-61
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Do not merge a group of merged buffers into another buffer: unmerge the buffers first (command <code>/buffer unmerge</code>)</li>
-  <li>Scroll to the bottom of the window (key <kbd>Alt</kbd>+<kbd>End</kbd>) before merging a group of merged buffers into another buffer</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Do not merge a group of merged buffers into another buffer: unmerge the buffers first (command <code>/buffer unmerge</code>)</li>\n  <li>Scroll to the bottom of the window (key <kbd>Alt</kbd>+<kbd>End</kbd>) before merging a group of merged buffers into another buffer</li>\n</ul>")
     # Translators: WSA-2026-37
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Do not use the relay, see: <code>/relay list</code> and <code>/help relay</code></li>
-  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Listen only on a local address or a UNIX domain socket, and connect through a VPN or an SSH tunnel, see: <code>/help relay.network.bind_address</code> and <code>/help relay</code></li>
-  <li>Connect only to trusted remote relays, and disconnect from the others: <code>/remote disconnect &lt;name&gt;</code>, see: <code>/help remote</code></li>
-  <li>Use TLS to connect to the remote relays (URL starting with <code>https://</code>), see: <code>/help remote</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Do not use the relay, see: <code>/relay list</code> and <code>/help relay</code></li>\n  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Listen only on a local address or a UNIX domain socket, and connect through a VPN or an SSH tunnel, see: <code>/help relay.network.bind_address</code> and <code>/help relay</code></li>\n  <li>Connect only to trusted remote relays, and disconnect from the others: <code>/remote disconnect &lt;name&gt;</code>, see: <code>/help remote</code></li>\n  <li>Use TLS to connect to the remote relays (URL starting with <code>https://</code>), see: <code>/help remote</code></li>\n</ul>")
     # Translators: WSA-2026-36
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Do not use the relay, see: <code>/relay list</code> and <code>/help relay</code></li>
-  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Listen only on a local address or a UNIX domain socket, and connect through a VPN or an SSH tunnel, see: <code>/help relay.network.bind_address</code> and <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Do not use the relay, see: <code>/relay list</code> and <code>/help relay</code></li>\n  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Listen only on a local address or a UNIX domain socket, and connect through a VPN or an SSH tunnel, see: <code>/help relay.network.bind_address</code> and <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-45
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Enable the TLS verification if the server has a valid certificate, see: <code>/help irc.server_default.tls_verify</code></li>
-  <li>For a self-signed certificate: add the certificate of the server to the trusted certificates and enable the TLS verification (the name in the certificate must match the address of the server), see: <code>/help weechat.network.gnutls_ca_user</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Enable the TLS verification if the server has a valid certificate, see: <code>/help irc.server_default.tls_verify</code></li>\n  <li>For a self-signed certificate: add the certificate of the server to the trusted certificates and enable the TLS verification (the name in the certificate must match the address of the server), see: <code>/help weechat.network.gnutls_ca_user</code></li>\n</ul>")
     # Translators: WSA-2026-57
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Keep the option <code>irc.server.xxx.autojoin_dynamic</code> disabled (default value) for all servers: <code>/set irc.server_default.autojoin_dynamic off</code> and <code>/unset irc.server.*.autojoin_dynamic</code></li>
-  <li>Use TLS for connections to IRC servers</li>
-  <li>Before restarting WeeChat or reloading files, check that there is no line longer than 16 KB in the configuration files, for example with this shell command in the WeeChat config directory: <code>awk 'length > 16000 {print FILENAME \": \" FNR}' *.conf</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Keep the option <code>irc.server.xxx.autojoin_dynamic</code> disabled (default value) for all servers: <code>/set irc.server_default.autojoin_dynamic off</code> and <code>/unset irc.server.*.autojoin_dynamic</code></li>\n  <li>Use TLS for connections to IRC servers</li>\n  <li>Before restarting WeeChat or reloading files, check that there is no line longer than 16 KB in the configuration files, for example with this shell command in the WeeChat config directory: <code>awk 'length > 16000 {print FILENAME \": \" FNR}' *.conf</code></li>\n</ul>")
     # Translators: WSA-2026-63, WSA-2026-62
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Remove all relays with \"irc\" protocol (command <code>/relay del</code>)</li>
-  <li>Set a strong relay password (option <code>relay.network.password</code>), give it only to trusted clients and do not allow empty passwords (option <code>relay.network.allow_empty_password</code>)</li>
-  <li>Restrict the IP addresses allowed to connect to the relay (option <code>relay.network.allowed_ips</code>)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Remove all relays with \"irc\" protocol (command <code>/relay del</code>)</li>\n  <li>Set a strong relay password (option <code>relay.network.password</code>), give it only to trusted clients and do not allow empty passwords (option <code>relay.network.allow_empty_password</code>)</li>\n  <li>Restrict the IP addresses allowed to connect to the relay (option <code>relay.network.allowed_ips</code>)</li>\n</ul>")
     # Translators: WSA-2026-66
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Remove all relays with \"weechat\" protocol (command <code>/relay del</code>)</li>
-  <li>Unload all scripting plugins (command <code>/plugin unload</code>)</li>
-  <li>Set a strong relay password (option <code>relay.network.password</code>), give it only to trusted clients and do not allow empty passwords (option <code>relay.network.allow_empty_password</code>)</li>
-  <li>Restrict the IP addresses allowed to connect to the relay (option <code>relay.network.allowed_ips</code>)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Remove all relays with \"weechat\" protocol (command <code>/relay del</code>)</li>\n  <li>Unload all scripting plugins (command <code>/plugin unload</code>)</li>\n  <li>Set a strong relay password (option <code>relay.network.password</code>), give it only to trusted clients and do not allow empty passwords (option <code>relay.network.allow_empty_password</code>)</li>\n  <li>Restrict the IP addresses allowed to connect to the relay (option <code>relay.network.allowed_ips</code>)</li>\n</ul>")
     # Translators: WSA-2026-40
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Unload the Guile scripts, see: <code>/guile list</code> and <code>/help guile</code></li>
-  <li>Unload the Guile plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Unload the Guile scripts, see: <code>/guile list</code> and <code>/help guile</code></li>\n  <li>Unload the Guile plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>\n</ul>")
     # Translators: WSA-2026-41
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Unload the PHP scripts, see: <code>/php list</code> and <code>/help php</code></li>
-  <li>Unload the PHP plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Unload the PHP scripts, see: <code>/php list</code> and <code>/help php</code></li>\n  <li>Unload the PHP plugin and do not load it on startup, see: <code>/help plugin</code> and <code>/help weechat.plugin.autoload</code></li>\n</ul>")
     # Translators: WSA-2026-44
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use TLS to connect to the IRC server (this protects only against an attacker altering the connection), see: <code>/help irc.server_default.tls</code></li>
-  <li>Disable the capability <code>batch</code>, for example: <code>/set irc.server_default.capabilities \"*,!batch\"</code> (then reconnect to the servers)</li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use TLS to connect to the IRC server (this protects only against an attacker altering the connection), see: <code>/help irc.server_default.tls</code></li>\n  <li>Disable the capability <code>batch</code>, for example: <code>/set irc.server_default.capabilities \"*,!batch\"</code> (then reconnect to the servers)</li>\n</ul>")
     # Translators: WSA-2026-43
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use TLS to connect to the IRC server, see: <code>/help irc.server_default.tls</code></li>
-  <li>Use another SASL mechanism (for example <code>plain</code> with TLS, or <code>external</code>), see: <code>/help irc.server_default.sasl_mechanism</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use TLS to connect to the IRC server, see: <code>/help irc.server_default.tls</code></li>\n  <li>Use another SASL mechanism (for example <code>plain</code> with TLS, or <code>external</code>), see: <code>/help irc.server_default.sasl_mechanism</code></li>\n</ul>")
     # Translators: WSA-2026-48
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use a long and random relay password, see: <code>/help relay.network.password</code></li>
-  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Remove the relays with \"irc\" protocol if they are not used, see: <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use a long and random relay password, see: <code>/help relay.network.password</code></li>\n  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Remove the relays with \"irc\" protocol if they are not used, see: <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-47
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use a strong relay password (and TOTP for the \"api\" protocol), see: <code>/help relay.network.password</code> and <code>/help relay.network.totp_secret</code></li>
-  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Remove the relays with \"irc\" and \"api\" protocols if they are not used, see: <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use a strong relay password (and TOTP for the \"api\" protocol), see: <code>/help relay.network.password</code> and <code>/help relay.network.totp_secret</code></li>\n  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Remove the relays with \"irc\" and \"api\" protocols if they are not used, see: <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-46
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use a strong relay password and TOTP, see: <code>/help relay.network.password</code> and <code>/help relay.network.totp_secret</code></li>
-  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>
-  <li>Remove the relay with \"api\" protocol if it is not used, see: <code>/help relay</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use a strong relay password and TOTP, see: <code>/help relay.network.password</code> and <code>/help relay.network.totp_secret</code></li>\n  <li>Allow only trusted IP addresses to connect to relay, see: <code>/help relay.network.allowed_ips</code></li>\n  <li>Remove the relay with \"api\" protocol if it is not used, see: <code>/help relay</code></li>\n</ul>")
     # Translators: WSA-2026-39
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use a strong relay password and do not allow empty password, see: <code>/help relay.network.password</code> and <code>/help relay.network.allow_empty_password</code></li>
-  <li>Enable TOTP for the relay, see: <code>/help relay.network.totp_secret</code></li>
-  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use a strong relay password and do not allow empty password, see: <code>/help relay.network.password</code> and <code>/help relay.network.allow_empty_password</code></li>\n  <li>Enable TOTP for the relay, see: <code>/help relay.network.totp_secret</code></li>\n  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>\n</ul>")
     # Translators: WSA-2026-53
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use only the official scripts repository with HTTPS (default value), see: <code>/help script.scripts.url</code></li>
-  <li>Do not install, remove or change the autoload of a script with a comma, a space or a control char in its name, or with a name starting with \"-\"</li>
-  <li>Disable the download of scripts if it is not used, see: <code>/help script.scripts.download_enabled</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use only the official scripts repository with HTTPS (default value), see: <code>/help script.scripts.url</code></li>\n  <li>Do not install, remove or change the autoload of a script with a comma, a space or a control char in its name, or with a name starting with \"-\"</li>\n  <li>Disable the download of scripts if it is not used, see: <code>/help script.scripts.download_enabled</code></li>\n</ul>")
     # Translators: WSA-2026-38
-    gettext_noop("There are multiple ways to mitigate this issue:
-<ul>
-  <li>Use relays bound to a server (<code>irc.&lt;server&gt;</code>) instead of a relay <code>irc</code> without server, see: <code>/relay list</code> and <code>/help relay</code></li>
-  <li>Use a strong relay password and do not allow empty password, see: <code>/help relay.network.password</code> and <code>/help relay.network.allow_empty_password</code></li>
-  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>
-</ul>")
+    gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Use relays bound to a server (<code>irc.&lt;server&gt;</code>) instead of a relay <code>irc</code> without server, see: <code>/relay list</code> and <code>/help relay</code></li>\n  <li>Use a strong relay password and do not allow empty password, see: <code>/help relay.network.password</code> and <code>/help relay.network.allow_empty_password</code></li>\n  <li>Restrict the IP addresses allowed to connect to the relay, see: <code>/help relay.network.allowed_ips</code></li>\n</ul>")
     # Translators: WSA-2026-34
     gettext_noop("There are multiple ways to mitigate this issue:\n<ul>\n  <li>Cancel the pending offers from unknown users in the xfer buffer (<code>/xfer</code>), with the input <code>c</code> on the selected line</li>\n  <li>If DCC is not used, unload the xfer plugin: <code>/plugin unload xfer</code>, and do not load it on startup, see: <code>/help weechat.plugin.autoload</code></li>\n</ul>")
     # Translators: WSA-2026-67
@@ -792,33 +514,11 @@ With the fix, the length of the partial message is stored, only the new data is 
     # Translators: WSA-2026-2
     gettext_noop("WeeChat uses non-constant time password/hash comparison in the Relay plugin and in TOTP validation.\n<br>\nThis could allow an attacker to guess a password, a hash or a TOTP and bypass relay authentication.")
     # Translators: WSA-2026-49
-    gettext_noop("When WeeChat is connected to a remote relay (command <code>/remote</code>, \"api\" protocol), the lines received in a buffer with free content were displayed at the line number sent by the remote, without any check.
-<br>
-To display a line, WeeChat creates all the empty lines before it in the buffer. A single message with a big line number (for example 2147483646) makes WeeChat create about two billion empty lines: WeeChat freezes and uses all the available memory, until it is killed by the system.
-<br>
-This can be triggered only by the remote relay WeeChat is connected to (or by an attacker able to change the data on the network, if the connection to the remote is not secured with TLS).
-<br>
-With the fix, a line received after lines not received yet is ignored, so that the empty lines created are only the ones sent by the remote. All the lines of buffers with free content are now requested when connecting to the remote.")
+    gettext_noop("When WeeChat is connected to a remote relay (command <code>/remote</code>, \"api\" protocol), the lines received in a buffer with free content were displayed at the line number sent by the remote, without any check.\n<br>\nTo display a line, WeeChat creates all the empty lines before it in the buffer. A single message with a big line number (for example 2147483646) makes WeeChat create about two billion empty lines: WeeChat freezes and uses all the available memory, until it is killed by the system.\n<br>\nThis can be triggered only by the remote relay WeeChat is connected to (or by an attacker able to change the data on the network, if the connection to the remote is not secured with TLS).\n<br>\nWith the fix, a line received after lines not received yet is ignored, so that the empty lines created are only the ones sent by the remote. All the lines of buffers with free content are now requested when connecting to the remote.")
     # Translators: WSA-2026-64
-    gettext_noop("When WeeChat is connected to a remote relay with the command <code>/remote</code>, the buffers of the remote are created locally, with the local variables received from the remote.
-<br>
-The buffer local variable \"completion_default_template\" contains the default completion template of the buffer, and WeeChat evaluates its content when a completion is made. This variable was accepted from the remote like any other variable.
-<br>
-A malicious remote could then have any expression evaluated on the client, as soon as the user presses the key <code>Tab</code> to complete a word in a buffer of this remote. If a scripting plugin like Python is loaded, the expression can execute code (for example with <code>${info:python_eval,...}</code>), with the rights of the user running WeeChat.
-<br>
-Only users connected to a remote relay with the command <code>/remote</code> are concerned.
-<br>
-With the fix, the local variable \"completion_default_template\" is ignored when it is received from a remote.
-<br>
-A variable received before the upgrade is kept by the command <code>/upgrade</code>: if WeeChat was connected to an untrusted remote, it must be restarted, or the buffers of this remote must be closed.")
+    gettext_noop("When WeeChat is connected to a remote relay with the command <code>/remote</code>, the buffers of the remote are created locally, with the local variables received from the remote.\n<br>\nThe buffer local variable \"completion_default_template\" contains the default completion template of the buffer, and WeeChat evaluates its content when a completion is made. This variable was accepted from the remote like any other variable.\n<br>\nA malicious remote could then have any expression evaluated on the client, as soon as the user presses the key <code>Tab</code> to complete a word in a buffer of this remote. If a scripting plugin like Python is loaded, the expression can execute code (for example with <code>${info:python_eval,...}</code>), with the rights of the user running WeeChat.\n<br>\nOnly users connected to a remote relay with the command <code>/remote</code> are concerned.\n<br>\nWith the fix, the local variable \"completion_default_template\" is ignored when it is received from a remote.\n<br>\nA variable received before the upgrade is kept by the command <code>/upgrade</code>: if WeeChat was connected to an untrusted remote, it must be restarted, or the buffers of this remote must be closed.")
     # Translators: WSA-2026-65
-    gettext_noop("When WeeChat is connected to a remote relay with the command <code>/remote</code>, the keys defined in the buffers of the remote are received and bound locally in the remote buffers. By default, their commands are sent to the remote.
-<br>
-After the user has enabled the local execution of commands in a remote buffer (command <code>/remote togglecmd</code>, default key: <code>Alt</code>+<code>Ctrl</code>+<code>l</code>), the commands of these keys were executed locally as well.
-<br>
-A malicious remote could then bind a commonly used key to any WeeChat command, including <code>/exec</code> which runs system commands with the rights of the user running WeeChat. The command was executed when the user pressed this key in the remote buffer.
-<br>
-With the fix, the commands of keys defined in a remote buffer are always sent to the remote, and never executed locally.")
+    gettext_noop("When WeeChat is connected to a remote relay with the command <code>/remote</code>, the keys defined in the buffers of the remote are received and bound locally in the remote buffers. By default, their commands are sent to the remote.\n<br>\nAfter the user has enabled the local execution of commands in a remote buffer (command <code>/remote togglecmd</code>, default key: <code>Alt</code>+<code>Ctrl</code>+<code>l</code>), the commands of these keys were executed locally as well.\n<br>\nA malicious remote could then bind a commonly used key to any WeeChat command, including <code>/exec</code> which runs system commands with the rights of the user running WeeChat. The command was executed when the user pressed this key in the remote buffer.\n<br>\nWith the fix, the commands of keys defined in a remote buffer are always sent to the remote, and never executed locally.")
     # Translators: WSA-2026-28
     gettext_noop("When a DCC file transfer is resumed (option <code>xfer.file.auto_resume</code>, enabled by default), WeeChat sends a DCC RESUME message with the size of the partial file already received, and the remote peer replies with a DCC ACCEPT message containing the position to resume from.\n<br>\nThe position received in DCC ACCEPT is not checked against the position sent by WeeChat, and it replaces it:\n<ul>\n  <li>With a position equal to the file size, the transfer is immediately marked as successfully completed: the truncated partial file is kept as if it was complete, and its temporary suffix (option <code>xfer.file.download_temporary_suffix</code>) is removed.</li>\n  <li>With any other position, the data received is appended to the partial file at the wrong offset, so the file received is corrupted.</li>\n</ul>\nThe transfer is identified only by its port, so a DCC ACCEPT message sent by another IRC user knowing the port can have the same effect.\n<br>\nIn addition, the position received in DCC RESUME and DCC ACCEPT is not parsed strictly: an invalid value is not rejected, and when sending a file, a position greater than or equal to the file size is accepted.")
     # Translators: WSA-2026-35
@@ -826,55 +526,17 @@ With the fix, the commands of keys defined in a remote buffer are always sent to
     # Translators: WSA-2026-13
     gettext_noop("When a batch message is received and one of the messages causes a disconnection from the server, the remaining messages are reading data that is already freed.")
     # Translators: WSA-2026-62
-    gettext_noop("When a client of an \"irc\" relay sends a message to a channel, the Relay plugin sends the signal \"irc_input_send\" to the IRC plugin, with fields separated by semicolons: server, channel, options, tags and text of the message. The option \"user_message\" ensures that the text is sent as a message to the channel, and never executed as a command.
-<br>
-The channel name received from the client was added in this signal without checking if it contains semicolons, and the fields before the text were truncated to 1023 bytes. With a long channel name ending with semicolons, the option \"user_message\" was removed from the signal, and the text of the message was executed as a command if it starts with a command char (for example <code>/</code>).
-<br>
-A client connected to an \"irc\" relay could then execute any WeeChat command, including <code>/exec</code> which runs system commands with the rights of the user running WeeChat, whereas such a client must be able to send only IRC messages.
-<br>
-The client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). The option <code>relay.network.commands</code> does not protect against this issue, since it is used only with \"api\" and \"weechat\" protocols.
-<br>
-With the fix, the signal is not truncated any more, and a message sent to a channel with a semicolon in the name is refused: an error is returned to the client.")
+    gettext_noop("When a client of an \"irc\" relay sends a message to a channel, the Relay plugin sends the signal \"irc_input_send\" to the IRC plugin, with fields separated by semicolons: server, channel, options, tags and text of the message. The option \"user_message\" ensures that the text is sent as a message to the channel, and never executed as a command.\n<br>\nThe channel name received from the client was added in this signal without checking if it contains semicolons, and the fields before the text were truncated to 1023 bytes. With a long channel name ending with semicolons, the option \"user_message\" was removed from the signal, and the text of the message was executed as a command if it starts with a command char (for example <code>/</code>).\n<br>\nA client connected to an \"irc\" relay could then execute any WeeChat command, including <code>/exec</code> which runs system commands with the rights of the user running WeeChat, whereas such a client must be able to send only IRC messages.\n<br>\nThe client must be authenticated with the relay password, unless empty passwords are allowed (option <code>relay.network.allow_empty_password</code>, off by default). The option <code>relay.network.commands</code> does not protect against this issue, since it is used only with \"api\" and \"weechat\" protocols.\n<br>\nWith the fix, the signal is not truncated any more, and a message sent to a channel with a semicolon in the name is refused: an error is returned to the client.")
     # Translators: WSA-2026-42
-    gettext_noop("When a file receive is resumed, WeeChat sends a DCC RESUME and waits for the DCC ACCEPT of the sender; the xfer stayed in status \"connecting\" after the DCC ACCEPT was received, so the same DCC ACCEPT received again started the connection a second time.
-<br>
-For an active receive, a second child process was started: both processes write to the same file (corrupted file), and the pipe of the first process stayed hooked, which caused a high CPU usage once the first process has exited, then a use after free when the xfer is removed from the xfer list (for example with keys <code>r</code> or <code>p</code> in the xfer buffer). For a passive receive, the first hook of the socket was never removed, with the same use after free.
-<br>
-A remote user can trigger this issue by sending a file with DCC that the user accepts (manually or automatically with options <code>xfer.file.auto_accept_files</code> or <code>xfer.file.auto_accept_nicks</code>) while a partial file with the same name exists in the download directory (the remote user can create it with a previous aborted transfer), the resume being enabled by default (option <code>xfer.file.auto_resume</code>), then by answering the DCC RESUME with two DCC ACCEPT.
-<br>
-With the fix, a DCC ACCEPT received for a xfer which has already received it is ignored, and an error is displayed.")
+    gettext_noop("When a file receive is resumed, WeeChat sends a DCC RESUME and waits for the DCC ACCEPT of the sender; the xfer stayed in status \"connecting\" after the DCC ACCEPT was received, so the same DCC ACCEPT received again started the connection a second time.\n<br>\nFor an active receive, a second child process was started: both processes write to the same file (corrupted file), and the pipe of the first process stayed hooked, which caused a high CPU usage once the first process has exited, then a use after free when the xfer is removed from the xfer list (for example with keys <code>r</code> or <code>p</code> in the xfer buffer). For a passive receive, the first hook of the socket was never removed, with the same use after free.\n<br>\nA remote user can trigger this issue by sending a file with DCC that the user accepts (manually or automatically with options <code>xfer.file.auto_accept_files</code> or <code>xfer.file.auto_accept_nicks</code>) while a partial file with the same name exists in the download directory (the remote user can create it with a previous aborted transfer), the resume being enabled by default (option <code>xfer.file.auto_resume</code>), then by answering the DCC RESUME with two DCC ACCEPT.\n<br>\nWith the fix, a DCC ACCEPT received for a xfer which has already received it is ignored, and an error is displayed.")
     # Translators: WSA-2026-61
-    gettext_noop("When a group of merged buffers was merged into another buffer, only the mixed lines of the target buffer were freed: the old mixed lines of the merged group were never freed (memory leak on each merge).
-<br>
-If a window was scrolled in this group, its scroll position kept a pointer to these old lines; after the lines of the buffers were freed (for example with the command <code>/buffer clear</code> or when the oldest lines are removed because of option <code>weechat.history.max_buffer_lines_number</code>), the next scroll or display of the window read freed memory and WeeChat could crash.
-<br>
-The issue can be triggered with the command <code>/buffer merge</code>, by applying a layout (command <code>/layout</code>), or by scripts merging buffers.
-<br>
-With the fix, the old mixed lines of the merged group are freed, which also resets the scroll position of windows pointing to these lines.")
+    gettext_noop("When a group of merged buffers was merged into another buffer, only the mixed lines of the target buffer were freed: the old mixed lines of the merged group were never freed (memory leak on each merge).\n<br>\nIf a window was scrolled in this group, its scroll position kept a pointer to these old lines; after the lines of the buffers were freed (for example with the command <code>/buffer clear</code> or when the oldest lines are removed because of option <code>weechat.history.max_buffer_lines_number</code>), the next scroll or display of the window read freed memory and WeeChat could crash.\n<br>\nThe issue can be triggered with the command <code>/buffer merge</code>, by applying a layout (command <code>/layout</code>), or by scripts merging buffers.\n<br>\nWith the fix, the old mixed lines of the merged group are freed, which also resets the scroll position of windows pointing to these lines.")
     # Translators: WSA-2026-52
-    gettext_noop("When a header was repeated in an HTTP request received by a relay, its values were merged, and for headers <code>Accept-Encoding</code> and <code>Sec-WebSocket-Extensions</code>, the whole merged value was parsed again on each new line: the time spent grows with the square of the number of lines.
-<br>
-The headers are parsed before the password is checked, and the connection is not closed when the request is refused: a client that does not know the relay password can send many requests with thousands of repeated headers, each one keeping WeeChat busy for a long time. WeeChat is blocked during this time: the interface, the IRC connections and the other relay clients do not respond.
-<br>
-This can be triggered only if a relay is configured (none by default), by any client able to connect to its port.
-<br>
-With the fix, only the value of the new line is parsed for these headers, with the same result.")
+    gettext_noop("When a header was repeated in an HTTP request received by a relay, its values were merged, and for headers <code>Accept-Encoding</code> and <code>Sec-WebSocket-Extensions</code>, the whole merged value was parsed again on each new line: the time spent grows with the square of the number of lines.\n<br>\nThe headers are parsed before the password is checked, and the connection is not closed when the request is refused: a client that does not know the relay password can send many requests with thousands of repeated headers, each one keeping WeeChat busy for a long time. WeeChat is blocked during this time: the interface, the IRC connections and the other relay clients do not respond.\n<br>\nThis can be triggered only if a relay is configured (none by default), by any client able to connect to its port.\n<br>\nWith the fix, only the value of the new line is parsed for these headers, with the same result.")
     # Translators: WSA-2026-51
-    gettext_noop("When a relay client opened a websocket connection with header <code>Sec-WebSocket-Protocol</code>, the list of sub-protocols sent by the client was never freed.
-<br>
-With the \"weechat\" and \"irc\" protocols, the websocket connection is accepted before the client sends the password: a client that does not know the relay password can open many connections with a long list of sub-protocols, each leaking more than one megabyte of memory, until WeeChat uses all the available memory and is killed by the system. With the \"api\" protocol, the password is checked first, so only an authenticated client can trigger the leak.
-<br>
-This can be triggered only if a relay is configured (none by default), by any client able to connect to its port.
-<br>
-With the fix, the list of sub-protocols is freed after the websocket handshake.")
+    gettext_noop("When a relay client opened a websocket connection with header <code>Sec-WebSocket-Protocol</code>, the list of sub-protocols sent by the client was never freed.\n<br>\nWith the \"weechat\" and \"irc\" protocols, the websocket connection is accepted before the client sends the password: a client that does not know the relay password can open many connections with a long list of sub-protocols, each leaking more than one megabyte of memory, until WeeChat uses all the available memory and is killed by the system. With the \"api\" protocol, the password is checked first, so only an authenticated client can trigger the leak.\n<br>\nThis can be triggered only if a relay is configured (none by default), by any client able to connect to its port.\n<br>\nWith the fix, the list of sub-protocols is freed after the websocket handshake.")
     # Translators: WSA-2026-50
-    gettext_noop("When a relay client sent an HTTP request with parameters in the path (for example <code>GET /api/buffers?lines=10</code>), the list of parameters was never freed.
-<br>
-The path is parsed as soon as the request is received, before the password is checked, and the connection is not closed when the request is refused: a client that does not know the relay password can send many requests with a long list of parameters, each leaking more than one megabyte of memory, until WeeChat uses all the available memory and is killed by the system.
-<br>
-This can be triggered only if a relay with \"api\" protocol is configured (none by default), by any client able to connect to its port.
-<br>
-With the fix, the list of parameters is freed after each request.")
+    gettext_noop("When a relay client sent an HTTP request with parameters in the path (for example <code>GET /api/buffers?lines=10</code>), the list of parameters was never freed.\n<br>\nThe path is parsed as soon as the request is received, before the password is checked, and the connection is not closed when the request is refused: a client that does not know the relay password can send many requests with a long list of parameters, each leaking more than one megabyte of memory, until WeeChat uses all the available memory and is killed by the system.\n<br>\nThis can be triggered only if a relay with \"api\" protocol is configured (none by default), by any client able to connect to its port.\n<br>\nWith the fix, the list of parameters is freed after each request.")
     # Translators: WSA-2026-34
     gettext_noop("When an IRC user offers a file with a passive DCC (reverse DCC), the xfer plugin opens a socket for this transfer.\n<br>\nThe socket is opened and bound to a local port as soon as the offer is received, before the user accepts it.\n<br>\nPending offers have no timeout and no limit: the socket stays open until the transfer is accepted or removed.\n<br>\nAny IRC user can send many such offers, each one keeping a file descriptor open in WeeChat.\n<br>\nWhen the limit of open files is reached, WeeChat cannot open new files or sockets.\n<br>\nFor example, new log files cannot be opened, and new connections to IRC servers or from relay clients fail.\n<br>\nPending offers also reserve ports of the option <code>xfer.network.port_range</code>, so other DCC transfers can fail.\n<br>\nWith the fix, the socket is opened only when the transfer is accepted, manually or automatically.\n<br>\nIn addition, a resumed transfer fails if DCC ACCEPT is not received before the timeout (option <code>xfer.network.timeout</code>).")
     # Translators: WSA-2026-29
@@ -902,27 +564,9 @@ With the fix, the list of parameters is freed after each request.")
     # Translators: WSA-2026-17
     gettext_noop("When resuming a DCC file transfer, a peer can start it without user manual acceptance.")
     # Translators: WSA-2026-47
-    gettext_noop("When several messages were received at once from a relay client, the messages after the one that disconnected the client were still processed.
-<br>
-With the \"irc\" protocol, a command <code>USER</code> without server or a wrong password disconnects the client and closes its socket; a later command <code>PASS</code> with the right password in the same data set the client back to connected, without socket. The same applied to the \"api\" protocol, with an HTTP request using a wrong password followed by a websocket upgrade with the right password.
-<br>
-Such a client is never removed, can not be disconnected, and counts in the maximum number of clients (option <code>relay.network.max_clients</code>, 5 by default): a few connections are enough to refuse all new clients on the relay port until WeeChat is restarted. With the \"irc\" protocol, more passwords could also be tried after a failed authentication, in the same data.
-<br>
-This can be triggered only by a relay client that knows the relay password, and only if a relay with \"irc\" or \"api\" protocol is configured (none by default).
-<br>
-With the fix, the messages, HTTP requests and websocket frames received after the disconnection of a client are ignored, and the status of a disconnected client can not be changed back to connected.")
+    gettext_noop("When several messages were received at once from a relay client, the messages after the one that disconnected the client were still processed.\n<br>\nWith the \"irc\" protocol, a command <code>USER</code> without server or a wrong password disconnects the client and closes its socket; a later command <code>PASS</code> with the right password in the same data set the client back to connected, without socket. The same applied to the \"api\" protocol, with an HTTP request using a wrong password followed by a websocket upgrade with the right password.\n<br>\nSuch a client is never removed, can not be disconnected, and counts in the maximum number of clients (option <code>relay.network.max_clients</code>, 5 by default): a few connections are enough to refuse all new clients on the relay port until WeeChat is restarted. With the \"irc\" protocol, more passwords could also be tried after a failed authentication, in the same data.\n<br>\nThis can be triggered only by a relay client that knows the relay password, and only if a relay with \"irc\" or \"api\" protocol is configured (none by default).\n<br>\nWith the fix, the messages, HTTP requests and websocket frames received after the disconnection of a client are ignored, and the status of a disconnected client can not be changed back to connected.")
     # Translators: WSA-2026-45
-    gettext_noop("When the IRC server option <code>tls_fingerprint</code> is set, the certificate of the server must match one of the fingerprints, and the other checks on the certificate (option <code>tls_verify</code>) are not performed.
-<br>
-But when the server option <code>tls_verify</code> is off, a certificate that does not match the fingerprint was accepted: only an error was displayed in the server buffer, and the connection continued.
-<br>
-The same happened when the evaluated fingerprint was invalid (for example a typo or a wrong length), or when the server sent no certificate.
-<br>
-An attacker able to intercept the connection could present any certificate, and then read and modify all the IRC traffic, including the server password and the SASL credentials.
-<br>
-Only users with server options <code>tls_fingerprint</code> set and <code>tls_verify</code> off are affected (<code>tls_verify</code> is on by default); this configuration is used to connect to a server with a self-signed or invalid certificate.
-<br>
-With the fix, a certificate that does not match the fingerprint, an invalid fingerprint, or no certificate received always stops the connection, whatever the value of option <code>tls_verify</code>.")
+    gettext_noop("When the IRC server option <code>tls_fingerprint</code> is set, the certificate of the server must match one of the fingerprints, and the other checks on the certificate (option <code>tls_verify</code>) are not performed.\n<br>\nBut when the server option <code>tls_verify</code> is off, a certificate that does not match the fingerprint was accepted: only an error was displayed in the server buffer, and the connection continued.\n<br>\nThe same happened when the evaluated fingerprint was invalid (for example a typo or a wrong length), or when the server sent no certificate.\n<br>\nAn attacker able to intercept the connection could present any certificate, and then read and modify all the IRC traffic, including the server password and the SASL credentials.\n<br>\nOnly users with server options <code>tls_fingerprint</code> set and <code>tls_verify</code> off are affected (<code>tls_verify</code> is on by default); this configuration is used to connect to a server with a self-signed or invalid certificate.\n<br>\nWith the fix, a certificate that does not match the fingerprint, an invalid fingerprint, or no certificate received always stops the connection, whatever the value of option <code>tls_verify</code>.")
     # Translators: WSA-2026-21
     gettext_noop("When the IRC server sends an empty PREFIX in message 005 and the connection is lost before message 001, the nicks are kept with 1-byte prefixes while the default prefix chars (\"@+\") are restored on reconnection, so that the next prefix set on a nick (for example with message 353) is written out of bounds.\n<br>\nNote: a \"normal\" IRC server should not send an empty PREFIX in message 005, so the problem should be limited to malicious IRC servers.")
     # Translators: WSA-2026-11
@@ -934,47 +578,13 @@ With the fix, a certificate that does not match the fingerprint, an invalid fing
     # Translators: WSA-2017-1
     gettext_noop("With WeeChat ≥ 1.1, you can create a trigger:\n\n<p><pre><code>/trigger add irc_dcc_quotes modifier \"irc_in_privmsg\" \"${arguments} =~ ^[^ ]+ :${\\x01}DCC SEND ${\\x22} \" \"/.*//\"</code></pre></p>\n\nWith any older version, there is no simple mitigation, you must upgrade WeeChat.")
     # Translators: WSA-2026-43
-    gettext_noop("With the SASL mechanisms SCRAM (<code>scram-sha-1</code>, <code>scram-sha-256</code> and <code>scram-sha-512</code>), WeeChat computes a salted password with PBKDF2, using the iteration count sent by the server (up to 1,000,000 iterations, which can take about one second).
-<br>
-The IRC server could make WeeChat compute the salted password many times: by sending the same server-first message several times in an exchange, by sending <code>AUTHENTICATE +</code> to start a new exchange at any time (even when no SASL authentication was started by WeeChat, or after the numeric <code>900</code>), by acknowledging the capability <code>sasl</code> with <code>CAP ACK</code> without request, or by removing and adding again the capability <code>sasl</code> so that WeeChat requests it again.
-<br>
-As WeeChat is single-threaded, the whole client was blocked (all buffers and servers) as long as the server sent such messages.
-<br>
-This can be triggered by a malicious IRC server, or by an attacker able to alter the connection if TLS is not used.
-<br>
-Only users with a SCRAM SASL mechanism configured are affected (the default SASL mechanism is <code>plain</code>).
-<br>
-With the fix, only one exchange is accepted per SASL authentication started by WeeChat, with only one server-first message, the SASL authentication is started on <code>CAP ACK</code> only if WeeChat requested the capability <code>sasl</code>, and this capability is requested automatically only once per connection (it can still be requested again with commands <code>/auth</code> or <code>/cap req</code>).")
+    gettext_noop("With the SASL mechanisms SCRAM (<code>scram-sha-1</code>, <code>scram-sha-256</code> and <code>scram-sha-512</code>), WeeChat computes a salted password with PBKDF2, using the iteration count sent by the server (up to 1,000,000 iterations, which can take about one second).\n<br>\nThe IRC server could make WeeChat compute the salted password many times: by sending the same server-first message several times in an exchange, by sending <code>AUTHENTICATE +</code> to start a new exchange at any time (even when no SASL authentication was started by WeeChat, or after the numeric <code>900</code>), by acknowledging the capability <code>sasl</code> with <code>CAP ACK</code> without request, or by removing and adding again the capability <code>sasl</code> so that WeeChat requests it again.\n<br>\nAs WeeChat is single-threaded, the whole client was blocked (all buffers and servers) as long as the server sent such messages.\n<br>\nThis can be triggered by a malicious IRC server, or by an attacker able to alter the connection if TLS is not used.\n<br>\nOnly users with a SCRAM SASL mechanism configured are affected (the default SASL mechanism is <code>plain</code>).\n<br>\nWith the fix, only one exchange is accepted per SASL authentication started by WeeChat, with only one server-first message, the SASL authentication is started on <code>CAP ACK</code> only if WeeChat requested the capability <code>sasl</code>, and this capability is requested automatically only once per connection (it can still be requested again with commands <code>/auth</code> or <code>/cap req</code>).")
     # Translators: WSA-2026-44
-    gettext_noop("With the capability <code>batch</code> (requested by default), the end of each batch received from the IRC server made WeeChat check all the pending batches, and search the parent of each batch in the list of batches.
-<br>
-Batches with themselves or a batch started after them as parent, or with a parent never ended, were never processed and stayed in the list during one hour: with N such batches, each batch end cost N searches in a list of N batches.
-<br>
-As WeeChat is single-threaded, the whole client was blocked (all buffers and servers) for minutes with a few hundred kilobytes received from the server.
-<br>
-This can be triggered by a malicious IRC server, or by an attacker able to alter the connection if TLS is not used, without any user action, with the default configuration.
-<br>
-With the fix, the parent of a batch is found when the batch starts, the batches with themselves or a batch started after them as parent are processed, and the number of open batches is limited to 1000 per server (a batch started beyond this limit is ignored, its messages are processed immediately).")
+    gettext_noop("With the capability <code>batch</code> (requested by default), the end of each batch received from the IRC server made WeeChat check all the pending batches, and search the parent of each batch in the list of batches.\n<br>\nBatches with themselves or a batch started after them as parent, or with a parent never ended, were never processed and stayed in the list during one hour: with N such batches, each batch end cost N searches in a list of N batches.\n<br>\nAs WeeChat is single-threaded, the whole client was blocked (all buffers and servers) for minutes with a few hundred kilobytes received from the server.\n<br>\nThis can be triggered by a malicious IRC server, or by an attacker able to alter the connection if TLS is not used, without any user action, with the default configuration.\n<br>\nWith the fix, the parent of a batch is found when the batch starts, the batches with themselves or a batch started after them as parent are processed, and the number of open batches is limited to 1000 per server (a batch started beyond this limit is ignored, its messages are processed immediately).")
     # Translators: WSA-2026-46
-    gettext_noop("With the relay \"api\" protocol over websocket, a client can send an array of requests in a single message (up to 8 MB), and all the requests are executed at once.
-<br>
-Each request <code>POST /api/sync</code> removes and creates again the hooks used to synchronize the client. During the execution of the requests, the removed hooks are kept until the end, and the search of the position of a new hook and the check of a hook pointer were walking the whole list of hooks: the cost was quadratic in the number of requests.
-<br>
-As WeeChat is single-threaded, the whole client was blocked (all buffers and servers) for a very long time with one large message.
-<br>
-This can be triggered only by a relay client authenticated with the \"api\" protocol (password, and TOTP if enabled).
-<br>
-With the fix, the position of a new hook and the check of a hook pointer are searched from the end of the lists, and an array of requests is limited to 100 requests (an array with more requests is rejected with an error, and no request is executed).")
+    gettext_noop("With the relay \"api\" protocol over websocket, a client can send an array of requests in a single message (up to 8 MB), and all the requests are executed at once.\n<br>\nEach request <code>POST /api/sync</code> removes and creates again the hooks used to synchronize the client. During the execution of the requests, the removed hooks are kept until the end, and the search of the position of a new hook and the check of a hook pointer were walking the whole list of hooks: the cost was quadratic in the number of requests.\n<br>\nAs WeeChat is single-threaded, the whole client was blocked (all buffers and servers) for a very long time with one large message.\n<br>\nThis can be triggered only by a relay client authenticated with the \"api\" protocol (password, and TOTP if enabled).\n<br>\nWith the fix, the position of a new hook and the check of a hook pointer are searched from the end of the lists, and an array of requests is limited to 100 requests (an array with more requests is rejected with an error, and no request is executed).")
     # Translators: WSA-2026-48
-    gettext_noop("With the relay \"irc\" protocol, the password received from a client in the command <code>PASS</code> is checked against the option <code>relay.network.password</code>, but a wrong password was ignored: the client was rejected only when commands <code>NICK</code> and <code>USER</code> were received, and only if no command <code>PASS</code> received before had the right password.
-<br>
-So a single connection could send thousands of commands <code>PASS</code> (in a single write), followed by <code>NICK</code> and <code>USER</code>, and be authenticated if any of the passwords was right, without knowing which one. The \"irc\" protocol does not support TOTP.
-<br>
-A client that guesses the password gets full control of the IRC connections through the relay: send messages and commands as the user, read the channels and private messages.
-<br>
-Any remote user able to connect to a relay port with \"irc\" protocol can try passwords this way, without knowing the relay password. No relay is configured by default.
-<br>
-With the fix, the client is disconnected with a password error as soon as a wrong password is received in command <code>PASS</code>, and the next messages received from the client (in the same data) are ignored: a single password is checked per connection.")
+    gettext_noop("With the relay \"irc\" protocol, the password received from a client in the command <code>PASS</code> is checked against the option <code>relay.network.password</code>, but a wrong password was ignored: the client was rejected only when commands <code>NICK</code> and <code>USER</code> were received, and only if no command <code>PASS</code> received before had the right password.\n<br>\nSo a single connection could send thousands of commands <code>PASS</code> (in a single write), followed by <code>NICK</code> and <code>USER</code>, and be authenticated if any of the passwords was right, without knowing which one. The \"irc\" protocol does not support TOTP.\n<br>\nA client that guesses the password gets full control of the IRC connections through the relay: send messages and commands as the user, read the channels and private messages.\n<br>\nAny remote user able to connect to a relay port with \"irc\" protocol can try passwords this way, without knowing the relay password. No relay is configured by default.\n<br>\nWith the fix, the client is disconnected with a password error as soon as a wrong password is received in command <code>PASS</code>, and the next messages received from the client (in the same data) are ignored: a single password is checked per connection.")
     # Translators: WSA-2026-15, WSA-2026-6
     gettext_noop("Write of DCC file received outside of configured download path.")
     # Translators: WSA-2026-11

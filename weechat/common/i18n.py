@@ -41,7 +41,8 @@ def i18n_autogen(app, name, strings):
                 message = (message
                            .replace('\\', '\\\\')
                            .replace('"', '\\"')
-                           .replace('\r\n', '\\n'))
+                           .replace('\r\n', '\n')
+                           .replace('\n', '\\n'))
                 content.append(f'    gettext_noop("{message}")')
                 done.add(message)
     content.append('')
